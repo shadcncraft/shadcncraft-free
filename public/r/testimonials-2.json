@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-2",
+  "title": "Testimonial 2 – Centered quote with attribution focus",
+  "description": "Centered single-quote testimonial framing oversized quotation marks above a vertically stacked profile card and star rating. Accepts quote, name, title, company, and imageSrc props; stays centered in one column on mobile. Use for compact rated quotes; prefer testimonials-3 for a split layout with a featured card.",
+  "registryDependencies": ["@shadcncraft/profile-card", "@shadcncraft/star-rating"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/testimonials/testimonials-2/index.tsx",
+      "content": "import {\n  ProfileCard,\n  ProfileCardAvatar,\n  ProfileCardDetails,\n} from \"@/components/shadcncraft/pro-marketing/profile-card\";\nimport { StarRating } from \"@/components/shadcncraft/pro-marketing/star-rating\";\n\ninterface Testimonials2Props {\n  quote?: string;\n  name?: string;\n  title?: string;\n  company?: string;\n  imageSrc?: string;\n  rating?: number;\n}\n\nexport function Testimonials2({\n  quote = \"Acme Inc. has completely streamlined the way I work. I can move between projects without losing momentum, and decisions are clearer and faster than ever.\",\n  name = \"Alex Morgan\",\n  title = \"Product Manager\",\n  company = \"Deloitte\",\n  imageSrc = \"https://assets.shadcncraft.com/images/registry/person-2.webp\",\n  rating = 5,\n}: Testimonials2Props) {\n  return (\n    <section className=\"py-6 lg:py-20\">\n      <div className=\"mx-auto flex max-w-5xl flex-col items-center gap-6 px-5 lg:gap-4 lg:px-8\">\n        {/* Testimonial Quote */}\n        <div className=\"text-center\">\n          <div className=\"text-2xl font-medium text-muted-foreground lg:text-4xl\">“</div>\n          <blockquote className=\"text-2xl tracking-tight lg:text-4xl\">\n            {quote.trim()}\n          </blockquote>\n        </div>\n\n        {/* Testimonial Profile Card and Rating */}\n        <div className=\"flex flex-col items-center gap-3\">\n          <ProfileCard variant=\"vertical\">\n            <ProfileCardAvatar src={imageSrc} name={name} />\n            <ProfileCardDetails name={`${name}, ${title}`} body={company} />\n          </ProfileCard>\n\n          <StarRating value={rating} />\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/testimonials/testimonials-2/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "previewWidth": "narrow",
+    "figmaNodeId": "17936-108064",
+    "addedAt": "2025-12-12",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["testimonials"],
+  "type": "registry:block"
+}

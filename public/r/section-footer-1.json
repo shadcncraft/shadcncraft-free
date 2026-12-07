@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-footer-1",
+  "title": "Section Footer 1 – Minimal action-focused footer bar",
+  "description": "Section footer bar above a divider rule pairing a segmented tab group on the left with up to three right-aligned action buttons. Accepts tabs, selectedTab, onTabChange, and primaryLabel props; tabs and buttons stack full width on mobile. Use for view-switching footers; prefer section-footer-2 for a simple back link.",
+  "registryDependencies": ["button", "button-group", "separator"],
+  "files": [
+    {
+      "path": "blocks/pro-application/section-footers/section-footer-1/index.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { ButtonGroup } from \"@/components/ui/button-group\";\nimport { Separator } from \"@/components/ui/separator\";\n\nexport type SectionFooter1Props = {\n  /** Segment labels; the selected one is outlined. */\n  tabs?: string[];\n  selectedTab?: number;\n  onTabChange?: (index: number) => void;\n  tabsDisabled?: boolean;\n  primaryLabel?: string;\n  /** \"\" hides the outline button. */\n  secondaryLabel?: string;\n  /** \"\" hides the ghost button. */\n  tertiaryLabel?: string;\n  onPrimaryAction?: () => void;\n  onSecondaryAction?: () => void;\n  onTertiaryAction?: () => void;\n  primaryDisabled?: boolean;\n  secondaryDisabled?: boolean;\n  tertiaryDisabled?: boolean;\n};\n\nexport function SectionFooter1({\n  tabs = [\"Label\", \"Label\", \"Label\", \"Label\"],\n  selectedTab = 0,\n  onTabChange,\n  tabsDisabled,\n  primaryLabel = \"Default\",\n  secondaryLabel = \"Outline\",\n  tertiaryLabel = \"Ghost\",\n  onPrimaryAction,\n  onSecondaryAction,\n  onTertiaryAction,\n  primaryDisabled,\n  secondaryDisabled,\n  tertiaryDisabled,\n}: SectionFooter1Props) {\n  return (\n    <footer className=\"flex flex-col gap-5 p-6 lg:p-10\">\n      <Separator />\n\n      <div className=\"flex flex-col gap-5 md:flex-row md:items-center md:justify-between\">\n        <ButtonGroup className=\"max-md:w-full\">\n          {tabs.map((tab, index) =>\n            index === selectedTab ? (\n              <Button\n                key={index}\n                variant=\"outline\"\n                className=\"flex-1\"\n                aria-pressed={onTabChange ? true : undefined}\n                onClick={onTabChange && (() => onTabChange(index))}\n                disabled={tabsDisabled}\n              >\n                {tab}\n              </Button>\n            ) : (\n              <Button\n                key={index}\n                variant=\"secondary\"\n                className=\"flex-1 border\"\n                aria-pressed={onTabChange ? false : undefined}\n                onClick={onTabChange && (() => onTabChange(index))}\n                disabled={tabsDisabled}\n              >\n                {tab}\n              </Button>\n            )\n          )}\n        </ButtonGroup>\n\n        <div className=\"flex flex-col gap-2.5 md:flex-row-reverse max-md:w-full\">\n          <Button variant=\"default\" onClick={onPrimaryAction} disabled={primaryDisabled}>\n            {primaryLabel}\n          </Button>\n          {secondaryLabel && (\n            <Button\n              variant=\"outline\"\n              onClick={onSecondaryAction}\n              disabled={secondaryDisabled}\n            >\n              {secondaryLabel}\n            </Button>\n          )}\n          {tertiaryLabel && (\n            <Button\n              variant=\"ghost\"\n              onClick={onTertiaryAction}\n              disabled={tertiaryDisabled}\n            >\n              {tertiaryLabel}\n            </Button>\n          )}\n        </div>\n      </div>\n    </footer>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-application/section-footers/section-footer-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "containerClassName": "min-h-svh content-end",
+    "figmaNodeId": "50291-7185",
+    "addedAt": "2025-12-31",
+    "bundle": "pro-application"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["section-footers"],
+  "type": "registry:block"
+}

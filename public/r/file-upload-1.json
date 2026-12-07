@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-1",
+  "title": "File Upload 1 – Drag-and-drop upload with inline progress",
+  "description": "Drag-and-drop file upload zone above a mixed list of upload cards showing filename, file size, progress bar, and cancel/remove actions. Accepts title, accept, multiple, and label props; drop zone and cards stack full width on mobile. Use for standard uploads with metadata; prefer file-upload-2 for compact rows or -3 for split groups.",
+  "registryDependencies": [
+    "@shadcncraft/file-upload-area-1",
+    "@shadcncraft/file-upload-card-1"
+  ],
+  "files": [
+    {
+      "path": "blocks/pro-application/file-uploads/file-upload-1/index.tsx",
+      "content": "\"use client\";\n\nimport { IconPlaceholder } from \"@/registry/icons/icon-placeholder\";\nimport {\n  FileUploadArea,\n  FileUploadAreaContent,\n  FileUploadAreaDescription,\n  FileUploadAreaIcon,\n  FileUploadAreaTitle,\n} from \"@/components/shadcncraft/pro-application/file-upload-area-1\";\nimport { FileUploadCard } from \"@/components/shadcncraft/pro-application/file-upload-card-1\";\n\nexport type FileUpload1File = {\n  /** Stable id the host uses to cancel or remove this file. */\n  id?: string;\n  name: string;\n  /** Shown under the name, e.g. \"13 MB / 28 MB\". */\n  description?: string;\n  state?: \"in-progress\" | \"completed\" | \"error\";\n  /** Upload progress, 0 to 100. */\n  progress?: number;\n};\n\nexport type FileUpload1Props = {\n  title?: string;\n  browseLabel?: string;\n  description?: string;\n  accept?: string;\n  multiple?: boolean;\n  disabled?: boolean;\n  files?: FileUpload1File[];\n  onFilesChange?: (files: FileList) => void;\n  onCancel?: (file: FileUpload1File, index: number) => void;\n  onRemove?: (file: FileUpload1File, index: number) => void;\n  /** Disables every file's cancel and remove buttons. */\n  fileActionsDisabled?: boolean;\n};\n\nconst DEFAULT_FILES: FileUpload1File[] = [\n  {\n    state: \"completed\",\n    name: \"Legal document.pdf\",\n    description: \"13 MB / 28 MB\",\n  },\n  {\n    state: \"in-progress\",\n    name: \"Legal document.pdf\",\n    description: \"13 MB / 28 MB\",\n    progress: 33,\n  },\n  {\n    state: \"in-progress\",\n    name: \"Legal document.pdf\",\n    description: \"13 MB / 28 MB\",\n    progress: 33,\n  },\n];\n\nexport function FileUpload1({\n  title = \"Drop your files here, or\",\n  browseLabel = \"click to browse\",\n  description = \"SVG, PNG, JPG or GIF (max. 3MB)\",\n  accept = \"image/*\",\n  multiple,\n  disabled,\n  files = DEFAULT_FILES,\n  onFilesChange = (files) => {\n    console.log(files);\n  },\n  onCancel = () => console.log(\"Cancel\"),\n  onRemove = () => console.log(\"Remove\"),\n  fileActionsDisabled,\n}: FileUpload1Props) {\n  return (\n    <div className=\"grid gap-3\">\n      <FileUploadArea\n        accept={accept}\n        multiple={multiple}\n        disabled={disabled}\n        onFilesChange={(files) => {\n          if (files) onFilesChange(files);\n        }}\n      >\n        <FileUploadAreaIcon>\n          <IconPlaceholder\n            lucide=\"ImageIcon\"\n            tabler=\"IconPhoto\"\n            hugeicons=\"Image01Icon\"\n            phosphor=\"ImageIcon\"\n            remixicon=\"RiImageLine\"\n          />\n        </FileUploadAreaIcon>\n\n        <FileUploadAreaContent>\n          <FileUploadAreaTitle>\n            {title}{\" \"}\n            <span className=\"underline underline-offset-2 group-aria-disabled/file-upload-area:no-underline\">\n              {browseLabel}\n            </span>\n          </FileUploadAreaTitle>\n\n          {description && (\n            <FileUploadAreaDescription>{description}</FileUploadAreaDescription>\n          )}\n        </FileUploadAreaContent>\n      </FileUploadArea>\n\n      <div className=\"grid gap-1\">\n        {files.map((file, index) => (\n          <FileUploadCard\n            key={file.id ?? index}\n            state={file.state}\n            title={file.name}\n            description={file.description}\n            progress={file.progress}\n            onCancel={() => onCancel(file, index)}\n            onRemove={() => onRemove(file, index)}\n            actionsDisabled={fileActionsDisabled}\n          />\n        ))}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-application/file-uploads/file-upload-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "previewWidth": "narrow",
+    "containerClassName": "mx-auto min-h-svh w-[400px] max-w-full px-4 py-6",
+    "figmaNodeId": "50226-16524",
+    "addedAt": "2026-02-17",
+    "bundle": "pro-application"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["file-uploads"],
+  "type": "registry:block"
+}

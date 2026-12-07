@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "modal-1",
+  "title": "Modal 1 – Centered dialog modal",
+  "description": "Centered confirmation dialog with an icon-and-title header, fixed-height body slot, and an evenly split two-button footer. Accepts open, onOpenChange, triggerLabel, title, and description props; spans viewport gutter with side-by-side buttons on mobile. Use for neutral confirmations; prefer modal-2 for destructive actions or modal-3 for sign-in.",
+  "registryDependencies": ["button", "dialog", "@shadcncraft/semantic-tokens"],
+  "files": [
+    {
+      "path": "blocks/pro-application/modals/modal-1/index.tsx",
+      "content": "\"use client\";\n\nimport { IconPlaceholder } from \"@/registry/icons/icon-placeholder\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/ui/dialog\";\n\nexport type Modal1Props = {\n  /** \"\" renders no trigger: open the dialog through `open` instead. */\n  triggerLabel?: string;\n  /** Controlled open state; omit to let the trigger open it. */\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  title?: string;\n  description?: string;\n  body?: string;\n  /** A muted second line under the body; \"\" hides it. */\n  bodyHint?: string;\n  primaryLabel?: string;\n  /** \"\" hides the outline button. */\n  secondaryLabel?: string;\n  onPrimaryAction?: () => void;\n  onSecondaryAction?: () => void;\n  primaryDisabled?: boolean;\n  secondaryDisabled?: boolean;\n};\n\nexport function Modal1({\n  triggerLabel = \"Open Modal\",\n  open,\n  onOpenChange,\n  title = \"Modal Title\",\n  description = \"Modal Description\",\n  body = \"Place content here\",\n  bodyHint = \"Opt + ⌘\",\n  primaryLabel = \"Default\",\n  secondaryLabel = \"Outline\",\n  onPrimaryAction,\n  onSecondaryAction,\n  primaryDisabled,\n  secondaryDisabled,\n}: Modal1Props) {\n  return (\n    <div>\n      <Dialog open={open} onOpenChange={onOpenChange}>\n        {triggerLabel && (\n          <DialogTrigger asChild>\n            <Button>{triggerLabel}</Button>\n          </DialogTrigger>\n        )}\n\n        <DialogContent className=\"gap-0 border-none p-0 sm:max-w-md\">\n          {/* Modal Header */}\n          <DialogHeader className=\"flex flex-row items-center gap-4 border-b p-6 text-start\">\n            {/* Icon */}\n            <div className=\"flex size-10 shrink-0 items-center justify-center rounded-lg border border-success/25 bg-success-foreground\">\n              <IconPlaceholder\n                lucide=\"CircleCheck\"\n                tabler=\"IconCircleCheck\"\n                hugeicons=\"CheckmarkCircle02Icon\"\n                phosphor=\"CheckCircleIcon\"\n                remixicon=\"RiCheckboxCircleLine\"\n                className=\"size-4 shrink-0 text-success\"\n              />\n            </div>\n\n            {/* Title and Description */}\n            <div className=\"flex flex-col gap-1\">\n              <DialogTitle className=\"text-sm font-medium\">{title}</DialogTitle>\n              <DialogDescription className=\"text-xs\">{description}</DialogDescription>\n            </div>\n          </DialogHeader>\n\n          {/* Modal Content */}\n          <div className=\"p-6\">\n            <div className=\"flex h-42.5 flex-col items-center justify-center p-6 text-center text-balance\">\n              <span>{body}</span>\n              {bodyHint && <span className=\"text-muted-foreground\">{bodyHint}</span>}\n            </div>\n          </div>\n\n          {/* Modal Actions */}\n          <DialogFooter className=\"m-0 flex flex-row gap-3 border-t p-6\">\n            {secondaryLabel && (\n              <Button\n                variant=\"outline\"\n                className=\"flex-1\"\n                onClick={onSecondaryAction}\n                disabled={secondaryDisabled}\n              >\n                {secondaryLabel}\n              </Button>\n            )}\n            <Button\n              className=\"flex-1\"\n              onClick={onPrimaryAction}\n              disabled={primaryDisabled}\n            >\n              {primaryLabel}\n            </Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-application/modals/modal-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "previewWidth": "narrow",
+    "previewProps": {
+      "open": true,
+      "triggerLabel": ""
+    },
+    "containerClassName": "px-5 py-12 lg:px-8 lg:py-20 bg-muted preview-wrapper",
+    "figmaNodeId": "50120-16691",
+    "addedAt": "2025-12-30",
+    "bundle": "pro-application"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["modals"],
+  "type": "registry:block"
+}

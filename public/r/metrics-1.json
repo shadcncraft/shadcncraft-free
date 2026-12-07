@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metrics-1",
+  "title": "Metrics 1 – Wide stats row with geographic backdrop",
+  "description": "World-map metrics section placing a wide 21:9 map image above four statistic columns with large values and short labels. Accepts anchor, imageSrc, imageAlt, and metrics props; columns wrap two across at md then one on phones. Use for global reach stats; prefer metrics-6 for a flat divider row.",
+  "registryDependencies": ["@shadcncraft/metric"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/metrics/metrics-1/index.tsx",
+      "content": "import {\n  Metric,\n  MetricLabel,\n  MetricSubLabel,\n} from \"@/components/shadcncraft/pro-marketing/metric\";\n\nexport type Metrics1Item = {\n  /** Display value, shown verbatim (\"98%\", \"$1.2M\"). */\n  value: string;\n  label: string;\n};\n\nconst DEFAULT_METRICS: Metrics1Item[] = [\n  {\n    value: \"12,500+\",\n    label: \"Projects completed\",\n  },\n  {\n    value: \"38% faster\",\n    label: \"Delivery across teams\",\n  },\n  {\n    value: \"94%\",\n    label: \"User satisfaction\",\n  },\n  {\n    value: \"8 zones\",\n    label: \"With active customers\",\n  },\n];\n\nexport type Metrics1Props = {\n  /** Section id for in-page links. */\n  anchor?: string;\n  imageSrc?: string;\n  imageAlt?: string;\n  metrics?: Metrics1Item[];\n};\n\nexport function Metrics1({\n  anchor,\n  imageSrc = \"https://assets.shadcncraft.com/registry/map.svg\",\n  imageAlt = \"Map\",\n  metrics = DEFAULT_METRICS,\n}: Metrics1Props) {\n  return (\n    <section id={anchor} className=\"py-6 lg:py-20\">\n      <div className=\"mx-auto flex max-w-7xl flex-col gap-5 px-5 lg:gap-9 lg:px-8\">\n        {/* Map Image */}\n        <div className=\"pointer-events-auto relative aspect-21/9 h-auto w-full overflow-hidden mask-y-from-60%\">\n          <img src={imageSrc} className=\"size-full object-cover\" alt={imageAlt} />\n        </div>\n\n        {/* Metrics */}\n        <div className=\"grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-9\">\n          {metrics.map((metric, index) => (\n            <Metric key={index}>\n              <MetricLabel>{metric.value}</MetricLabel>\n              <MetricSubLabel>{metric.label}</MetricSubLabel>\n            </Metric>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/metrics/metrics-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17859-92526",
+    "addedAt": "2025-10-12",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["metrics"],
+  "type": "registry:block"
+}

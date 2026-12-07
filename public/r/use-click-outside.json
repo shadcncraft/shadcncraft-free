@@ -10,7 +10,8 @@
     }
   ],
   "meta": {
-    "bundle": "pro-marketing"
+    "tier": "free"
   },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
   "type": "registry:hook"
 }

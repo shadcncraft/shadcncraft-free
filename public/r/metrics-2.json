@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metrics-2",
+  "title": "Metrics 2 – Centered headline with inline stat columns",
+  "description": "Centered four-column metrics row under a heading separating each statistic, label, and optional link with vertical dividers. Accepts heading, description, metrics, and onMetricAction props; drops to two columns at md then one without dividers on mobile. Use for classic proof rows; prefer metrics-6 without links.",
+  "registryDependencies": ["@shadcncraft/section-heading", "@shadcncraft/metric"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/metrics/metrics-2/index.tsx",
+      "content": "import { IconPlaceholder } from \"@/registry/icons/icon-placeholder\";\nimport {\n  Metric,\n  MetricActionButton,\n  MetricLabel,\n  MetricSubLabel,\n} from \"@/components/shadcncraft/pro-marketing/metric\";\nimport {\n  SectionHeading,\n  SectionHeadingBody,\n  SectionHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/section-heading\";\n\nexport type Metrics2Item = {\n  /** Display value, shown verbatim (\"98%\", \"$1.2M\"). */\n  value: string;\n  label: string;\n  /** Link-style button under the metric; omit to hide it. */\n  actionLabel?: string;\n};\n\nconst DEFAULT_METRICS: Metrics2Item[] = [\n  {\n    value: \"12,500+\",\n    label: \"Projects completed\",\n    actionLabel: \"Our clients\",\n  },\n  {\n    value: \"38% faster\",\n    label: \"Delivery across teams\",\n    actionLabel: \"Learn more\",\n  },\n  {\n    value: \"94%\",\n    label: \"User satisfaction\",\n    actionLabel: \"See feedback\",\n  },\n  {\n    value: \"8 zones\",\n    label: \"With active customers\",\n    actionLabel: \"Our users\",\n  },\n];\n\nexport type Metrics2Props = {\n  /** Section id for in-page links. */\n  anchor?: string;\n  heading?: string;\n  description?: string;\n  metrics?: Metrics2Item[];\n  /** Called with the metric whose action button was pressed. */\n  onMetricAction?: (metric: Metrics2Item, index: number) => void;\n  metricActionsDisabled?: boolean;\n};\n\nexport function Metrics2({\n  anchor,\n  heading = \"Trusted by Teams Everywhere\",\n  description = \"Acme Inc. is helping thousands of creators and companies move faster, work smarter, and deliver with confidence.\",\n  metrics = DEFAULT_METRICS,\n  onMetricAction,\n  metricActionsDisabled,\n}: Metrics2Props) {\n  return (\n    <section id={anchor} className=\"py-6 lg:py-20\">\n      <div className=\"mx-auto flex max-w-7xl flex-col gap-16 px-5 lg:px-8\">\n        {/* Section Heading */}\n        <SectionHeading className=\"w-full max-w-3xl lg:mx-auto lg:items-center lg:text-center\">\n          <SectionHeadingTitle>{heading}</SectionHeadingTitle>\n          {description && <SectionHeadingBody>{description}</SectionHeadingBody>}\n        </SectionHeading>\n\n        {/* Metrics */}\n        <div className=\"grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-9\">\n          {metrics.map((metric, index) => (\n            <Metric key={index}>\n              <MetricLabel>{metric.value}</MetricLabel>\n              <MetricSubLabel>{metric.label}</MetricSubLabel>\n              {metric.actionLabel && (\n                <MetricActionButton\n                  className=\"mt-auto\"\n                  onClick={onMetricAction && (() => onMetricAction(metric, index))}\n                  disabled={metricActionsDisabled}\n                >\n                  {metric.actionLabel}{\" \"}\n                  <IconPlaceholder\n                    lucide=\"ArrowRight\"\n                    className=\"rtl:-scale-x-100\"\n                    tabler=\"IconArrowRight\"\n                    hugeicons=\"ArrowRight01Icon\"\n                    phosphor=\"ArrowRightIcon\"\n                    remixicon=\"RiArrowRightLine\"\n                  />\n                </MetricActionButton>\n              )}\n            </Metric>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/metrics/metrics-2/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17859-92526",
+    "addedAt": "2025-10-12",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["metrics"],
+  "type": "registry:block"
+}

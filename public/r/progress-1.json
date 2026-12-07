@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-1",
+  "title": "Progress 1 – Horizontal step overview",
+  "description": "Horizontal numbered stepper row spreading step markers evenly along a continuous connector line, each with a title and supporting copy. Accepts steps prop; keeps horizontal order with tighter spacing on mobile. Use for simple sequence orientation; prefer progress-3 when steps need live check and spinner states.",
+  "files": [
+    {
+      "path": "blocks/pro-application/progress/progress-1/index.tsx",
+      "content": "import {\n  ProgressItem,\n  ProgressItemContent,\n  ProgressItemDescription,\n  ProgressItemHeader,\n  ProgressItemIndicator,\n  ProgressItemSeparator,\n  ProgressItemTitle,\n} from \"@/components/shadcncraft/pro-application/progress-item-1\";\n\nexport type Progress1Step = { title: string; description?: string };\n\nexport type Progress1Props = {\n  /** One numbered step per item, in order. */\n  steps?: Progress1Step[];\n};\n\nconst DEFAULT_STEPS: Progress1Step[] = [\n  {\n    title: \"Account Setup\",\n    description: \"Create your profile and set up basic information to get started.\",\n  },\n  {\n    title: \"Verify Identity\",\n    description: \"Upload a valid ID and complete verification.\",\n  },\n  {\n    title: \"Choose Plan\",\n    description: \"Select the subscription plan that best fits your needs and budget.\",\n  },\n  {\n    title: \"Start Using\",\n    description: \"Begin exploring features and customize your experience.\",\n  },\n];\n\nexport function Progress1({ steps = DEFAULT_STEPS }: Progress1Props) {\n  return (\n    <div className=\"flex gap-1\">\n      {steps.map((step, index) => (\n        <ProgressItem key={index}>\n          <ProgressItemHeader>\n            <ProgressItemIndicator>{index + 1}</ProgressItemIndicator>\n            <ProgressItemSeparator />\n          </ProgressItemHeader>\n\n          <ProgressItemContent>\n            <ProgressItemTitle>{step.title}</ProgressItemTitle>\n            {step.description && (\n              <ProgressItemDescription>{step.description}</ProgressItemDescription>\n            )}\n          </ProgressItemContent>\n        </ProgressItem>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-application/progress/progress-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "containerClassName": "px-4 lg:px-8 min-h-svh content-center",
+    "figmaNodeId": "50386-40994",
+    "addedAt": "2026-02-10",
+    "bundle": "pro-application"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["progress"],
+  "type": "registry:block"
+}

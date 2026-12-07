@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-5",
+  "title": "Hero 5 – Split layout with waitlist capture",
+  "description": "Two-column split waitlist hero with embedded Top Navigation 2, tagline, heading, and inline email capture on the left beside a 5:4 image on the right. Accepts navigation (false to hide), tagline, heading, and description props; stacks form-first below md. Use for early-access capture; prefer hero-6 for a benefit list.",
+  "registryDependencies": [
+    "button",
+    "input",
+    "@shadcncraft/page-heading",
+    "@shadcncraft/top-navigation-2"
+  ],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/heroes/hero-5/index.tsx",
+      "content": "import { IconPlaceholder } from \"@/registry/icons/icon-placeholder\";\nimport {\n  TopNavigation2,\n  type TopNavigation2Props,\n} from \"@/components/shadcncraft/pro-marketing/top-navigation/top-navigation-2\";\nimport { Button } from \"@/components/ui/button\";\nimport { Input } from \"@/components/ui/input\";\nimport {\n  PageHeading,\n  PageHeadingBody,\n  PageHeadingTagline,\n  PageHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/page-heading\";\n\nexport type Hero5Props = {\n  /** Section id for in-page links. */\n  anchor?: string;\n  /** Content for the embedded TopNavigation2; false hides it. */\n  navigation?: TopNavigation2Props | false;\n  tagline?: string;\n  heading?: string;\n  description?: string;\n  emailPlaceholder?: string;\n  /** Accessible name for the email field. */\n  emailLabel?: string;\n  buttonLabel?: string;\n  /** Controlled email value; omit to leave the field uncontrolled. */\n  email?: string;\n  onEmailChange?: (email: string) => void;\n  /** When set, the form submits in place instead of navigating. */\n  onSubmit?: (email: string) => void;\n  submitDisabled?: boolean;\n  /** Shown under the form after a submit. */\n  statusMessage?: string;\n  imageSrc?: string;\n  imageAlt?: string;\n};\n\nexport function Hero5({\n  anchor,\n  navigation,\n  tagline = \"Early access waitlist\",\n  heading = \"Make Better Decisions, With Ease\",\n  description = \"Acme Inc's personal AI helps you cut through the noise, speed up delivery, and stay focused without switching contexts.\",\n  emailPlaceholder = \"email@example.com\",\n  emailLabel,\n  buttonLabel = \"Join Waitlist\",\n  email,\n  onEmailChange,\n  onSubmit,\n  submitDisabled,\n  statusMessage,\n  imageSrc = \"https://assets.shadcncraft.com/registry/pro-marketing/heroes/5.webp\",\n  imageAlt = \"Hero 5\",\n}: Hero5Props) {\n  return (\n    <>\n      {navigation !== false && (\n        <div className=\"sticky top-0 z-50 bg-background\">\n          <TopNavigation2 {...navigation} />\n        </div>\n      )}\n\n      <section id={anchor} className=\"py-6 lg:py-20\">\n        <div className=\"mx-auto grid max-w-7xl items-center gap-16 px-5 md:grid-cols-2 lg:px-8\">\n          {/* Left Column - Page Heading and CTA */}\n          <div className=\"flex flex-col gap-5 lg:gap-16\">\n            <PageHeading>\n              {tagline && <PageHeadingTagline>{tagline}</PageHeadingTagline>}\n              <PageHeadingTitle>{heading}</PageHeadingTitle>\n              {description && <PageHeadingBody>{description}</PageHeadingBody>}\n            </PageHeading>\n\n            {/* Waitlist Form */}\n            <form\n              className=\"flex w-full flex-col gap-2 sm:flex-row\"\n              onSubmit={\n                onSubmit &&\n                ((event) => {\n                  event.preventDefault();\n                  const field = event.currentTarget.elements.namedItem(\"email\");\n                  onSubmit(field instanceof HTMLInputElement ? field.value : \"\");\n                })\n              }\n            >\n              <Input\n                dir=\"ltr\"\n                type=\"email\"\n                placeholder={emailPlaceholder}\n                className=\"w-full sm:w-fit\"\n                aria-label={emailLabel}\n                {...(onSubmit && { name: \"email\", required: true })}\n                {...(email !== undefined && {\n                  value: email,\n                  onChange: (event: React.ChangeEvent<HTMLInputElement>) =>\n                    onEmailChange?.(event.target.value),\n                })}\n              />\n              <Button type=\"submit\" disabled={submitDisabled}>\n                {buttonLabel}{\" \"}\n                <IconPlaceholder\n                  lucide=\"Mail\"\n                  tabler=\"IconMail\"\n                  hugeicons=\"Mail01Icon\"\n                  phosphor=\"EnvelopeIcon\"\n                  remixicon=\"RiMailLine\"\n                />\n              </Button>\n            </form>\n            {statusMessage && (\n              <p role=\"status\" className=\"text-sm text-muted-foreground\">\n                {statusMessage}\n              </p>\n            )}\n          </div>\n\n          {/* Right Column - Image */}\n          <div className=\"relative aspect-5/4 size-full overflow-clip rounded-xl bg-muted\">\n            <img src={imageSrc} className=\"size-full object-cover\" alt={imageAlt} />\n          </div>\n        </div>\n      </section>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/heroes/hero-5/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17936-107791",
+    "addedAt": "2025-12-05",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["heroes"],
+  "type": "registry:block"
+}

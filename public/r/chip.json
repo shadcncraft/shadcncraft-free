@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chip",
+  "title": "Chip",
+  "description": "A component that combines small text with an icon for quick callouts. This component highlights key values such as benefits, attributes, or job details.",
+  "files": [
+    {
+      "path": "components/shadcncraft/pro-marketing/chip.tsx",
+      "content": "import * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function Chip({\n  icon,\n  label,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  icon: React.ReactElement;\n  label: string;\n}) {\n  return (\n    <div className={cn(\"flex items-center gap-1\", className)} {...props}>\n      {icon && (\n        <div\n          data-slot=\"chip-icon\"\n          aria-hidden=\"true\"\n          className=\"[&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground\"\n        >\n          {icon}\n        </div>\n      )}\n      <span data-slot=\"chip-label\" className=\"text-sm font-medium\">\n        {label}\n      </span>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "@components/shadcncraft/pro-marketing/chip.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17897-106386",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "type": "registry:ui"
+}

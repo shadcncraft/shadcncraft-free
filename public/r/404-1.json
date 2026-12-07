@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "404-1",
+  "title": "404 1 – Minimalist error page with navigation recovery actions",
+  "description": "Centered 404 error page displaying the status code, heading, short explanation, and primary and secondary action buttons. Accepts heading, description, button labels, and action callbacks; stays centered full-height from sm with wrapping buttons. Use for minimal error pages; prefer 404-2 for an image split or 404-3 for support cards.",
+  "registryDependencies": ["button", "@shadcncraft/page-heading"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/404/404-1/index.tsx",
+      "content": "\"use client\";\n\nimport { Fragment } from \"react\";\n\nimport { IconPlaceholder } from \"@/registry/icons/icon-placeholder\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  PageHeading,\n  PageHeadingActions,\n  PageHeadingBody,\n  PageHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/page-heading\";\n\nexport type NotFound1Props = {\n  heading?: string;\n  /** Use \"\\n\" for a line break; \"\" hides the line. */\n  description?: string;\n  primaryLabel?: string;\n  /** \"\" hides the secondary (Go back) button. */\n  secondaryLabel?: string;\n  onPrimaryAction?: () => void;\n  primaryDisabled?: boolean;\n  onSecondaryAction?: () => void;\n  secondaryDisabled?: boolean;\n};\n\nexport default function NotFound1({\n  heading = \"This page doesn’t exist\",\n  description = \"Oops... this page seems to have wandered off.\\nIt might have been moved, renamed, or decided to take a vacation.\",\n  primaryLabel = \"Back home\",\n  secondaryLabel = \"Go back\",\n  onPrimaryAction,\n  primaryDisabled,\n  onSecondaryAction,\n  secondaryDisabled,\n}: NotFound1Props) {\n  return (\n    <div className=\"p-6 sm:min-h-svh sm:content-center-safe sm:px-0 sm:py-20\">\n      <PageHeading alignment=\"center\">\n        <PageHeadingTitle>{heading}</PageHeadingTitle>\n        {description && (\n          <PageHeadingBody>\n            {description.split(\"\\n\").map((line, index) => (\n              <Fragment key={index}>\n                {index > 0 && <br />}\n                {line}\n              </Fragment>\n            ))}\n          </PageHeadingBody>\n        )}\n        <PageHeadingActions>\n          <Button onClick={onPrimaryAction} disabled={primaryDisabled}>\n            {primaryLabel}\n          </Button>\n          {secondaryLabel && (\n            <Button\n              variant=\"outline\"\n              onClick={onSecondaryAction}\n              disabled={secondaryDisabled}\n            >\n              <IconPlaceholder\n                lucide=\"ArrowLeftIcon\"\n                className=\"rtl:-scale-x-100\"\n                tabler=\"IconArrowLeft\"\n                hugeicons=\"ArrowLeft01Icon\"\n                phosphor=\"ArrowLeftIcon\"\n                remixicon=\"RiArrowLeftLine\"\n              />\n              {secondaryLabel}\n            </Button>\n          )}\n        </PageHeadingActions>\n      </PageHeading>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/404/404-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "previewWidth": "narrow",
+    "figmaNodeId": "89208-12904",
+    "addedAt": "2026-03-27",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["404"],
+  "type": "registry:block"
+}

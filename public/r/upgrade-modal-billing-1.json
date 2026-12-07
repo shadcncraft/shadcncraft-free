@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upgrade-modal-billing-1",
+  "title": "Upgrade Modal Billing 1",
+  "description": "Controlled monthly/yearly billing cards composed from native RadioGroup and Field primitives. Unique labels support multiple instances; caller owns selection and supplies illustrative prices.",
+  "registryDependencies": ["field", "radio-group"],
+  "files": [
+    {
+      "path": "components/pro-marketing/upgrade-modal-billing/upgrade-modal-billing-1.tsx",
+      "content": "\"use client\";\n\nimport { useId } from \"react\";\n\nimport {\n  Field,\n  FieldContent,\n  FieldDescription,\n  FieldLabel,\n  FieldTitle,\n} from \"@/components/ui/field\";\nimport { RadioGroup, RadioGroupItem } from \"@/components/ui/radio-group\";\n\nexport type UpgradeBillingPeriod = \"monthly\" | \"yearly\";\n\nexport function UpgradeModalBilling1({\n  value,\n  onValueChange,\n  monthlyPrice,\n  yearlyPrice,\n  monthlyDescription,\n  yearlyDescription,\n  currencySymbol = \"$\",\n  disabled,\n}: {\n  value: UpgradeBillingPeriod;\n  onValueChange: (value: UpgradeBillingPeriod) => void;\n  monthlyPrice: number;\n  yearlyPrice: number;\n  monthlyDescription?: string;\n  yearlyDescription?: string;\n  /** Shown before each price. */\n  currencySymbol?: string;\n  disabled?: boolean;\n}) {\n  const id = useId();\n  return (\n    <RadioGroup\n      aria-label=\"Billing period\"\n      value={value}\n      disabled={disabled}\n      onValueChange={(next) => onValueChange(next as UpgradeBillingPeriod)}\n      className=\"grid grid-cols-2 items-stretch gap-4\"\n    >\n      {([\"monthly\", \"yearly\"] as const).map((period) => (\n        <FieldLabel key={period} htmlFor={`${id}-${period}`} className=\"min-w-0\">\n          <Field orientation=\"horizontal\" className=\"h-full\">\n            <RadioGroupItem id={`${id}-${period}`} value={period} />\n            <FieldContent className=\"min-w-0\">\n              <FieldTitle>{period === \"monthly\" ? \"Monthly\" : \"Yearly\"}</FieldTitle>\n              <FieldDescription>\n                {period === \"monthly\"\n                  ? `${currencySymbol}${monthlyPrice} /mo`\n                  : `${currencySymbol}${yearlyPrice} /y (was ${currencySymbol}${monthlyPrice * 12})`}\n                {(period === \"monthly\" ? monthlyDescription : yearlyDescription) && (\n                  <>\n                    <br />\n                    {period === \"monthly\" ? monthlyDescription : yearlyDescription}\n                  </>\n                )}\n              </FieldDescription>\n            </FieldContent>\n          </Field>\n        </FieldLabel>\n      ))}\n    </RadioGroup>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/upgrade-modal-billing-1.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["upgrade-modal-billing"],
+  "type": "registry:component"
+}

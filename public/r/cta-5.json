@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-5",
+  "title": "CTA 5 – Split content with feature list and media",
+  "description": "Two-column split CTA pairing a heading, body, feature checklist, and two buttons on the left with a square photo on the right. Accepts heading, description, and action props; stacks copy above image on mobile. Use for checklist-backed promos with photography; prefer cta-6 for a shader visual or cta-7 for product UI.",
+  "registryDependencies": ["button", "@shadcncraft/section-heading"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/cta/cta-5/index.tsx",
+      "content": "\"use client\";\n\nimport { IconPlaceholder } from \"@/registry/icons/icon-placeholder\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  SectionHeading,\n  SectionHeadingBody,\n  SectionHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/section-heading\";\n\nexport type CTA5Props = {\n  heading?: string;\n  description?: string;\n  primaryLabel?: string;\n  secondaryLabel?: string;\n  onPrimaryAction?: () => void;\n  onSecondaryAction?: () => void;\n  primaryDisabled?: boolean;\n  secondaryDisabled?: boolean;\n  features?: string[];\n  imageSrc?: string;\n  imageAlt?: string;\n};\n\nexport function CTA5({\n  heading = \"Ready to Work Smarter with AI?\",\n  description = \"Start today and see how Acme Inc. helps you finish projects faster, with clarity and focus at every step.\",\n  primaryLabel = \"Learn More\",\n  secondaryLabel = \"Book a Demo\",\n  onPrimaryAction,\n  onSecondaryAction,\n  primaryDisabled,\n  secondaryDisabled,\n  features = [\"Shared workspaces\", \"Role-specific views\", \"Easy collaboration\"],\n  imageSrc = \"https://assets.shadcncraft.com/registry/pro-marketing/cta/5-6.webp\",\n  imageAlt = \"CTA 5\",\n}: CTA5Props = {}) {\n  return (\n    <section className=\"py-6 lg:py-20\">\n      <div className=\"mx-auto grid max-w-7xl items-center gap-16 px-5 md:grid-cols-2 lg:px-8\">\n        {/* Left Side -  Heading and Features */}\n        <div className=\"flex flex-col items-start gap-6 lg:pe-9\">\n          {/* Section Heading */}\n          <SectionHeading>\n            <SectionHeadingTitle>{heading}</SectionHeadingTitle>\n            <SectionHeadingBody>{description}</SectionHeadingBody>\n          </SectionHeading>\n\n          {/* List of Features */}\n          <ul className=\"flex flex-col gap-3\">\n            {features.map((feature, index) => (\n              <ListItem key={index}>{feature}</ListItem>\n            ))}\n          </ul>\n\n          {/* CTA Buttons */}\n          <div className=\"flex w-full flex-col gap-2.5 md:flex-row\">\n            <Button type=\"button\" onClick={onPrimaryAction} disabled={primaryDisabled}>\n              {primaryLabel}\n            </Button>\n            <Button\n              variant=\"outline\"\n              type=\"button\"\n              onClick={onSecondaryAction}\n              disabled={secondaryDisabled}\n            >\n              {secondaryLabel}\n            </Button>\n          </div>\n        </div>\n\n        {/* Right Side - Image */}\n        <div className=\"relative aspect-square size-full overflow-clip rounded-xl bg-muted lg:rounded-none\">\n          <img src={imageSrc} alt={imageAlt} className=\"size-full object-cover\" />\n        </div>\n      </div>\n    </section>\n  );\n}\n\nfunction ListItem({ children }: { children: React.ReactNode }) {\n  return (\n    <li className=\"flex items-center gap-2\">\n      <IconPlaceholder\n        lucide=\"CircleCheck\"\n        tabler=\"IconCircleCheck\"\n        hugeicons=\"CheckmarkCircle02Icon\"\n        phosphor=\"CheckCircleIcon\"\n        remixicon=\"RiCheckboxCircleLine\"\n        className=\"size-5 shrink-0\"\n      />\n      <span className=\"text-lg\">{children}</span>\n    </li>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/cta/cta-5/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17859-92345",
+    "addedAt": "2025-10-18",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["cta"],
+  "type": "registry:block"
+}

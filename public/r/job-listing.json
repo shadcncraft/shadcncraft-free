@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "job-listing",
+  "title": "Job Listing",
+  "description": "A component that displays open roles in a card format with a badge, title, short body, and feature chips. This component brings structure and clarity to careers pages.",
+  "registryDependencies": ["badge", "card"],
+  "files": [
+    {
+      "path": "components/shadcncraft/pro-marketing/job-listing.tsx",
+      "content": "import * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { Card } from \"@/components/ui/card\";\n\nfunction JobListing({\n  variant = \"default\",\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  variant?: \"default\" | \"card\";\n}) {\n  if (variant === \"card\") {\n    return (\n      <Card\n        data-variant={variant}\n        className={cn(\"group/job-listing max-w-3xl px-6\", className)}\n        {...props}\n      />\n    );\n  }\n\n  return (\n    <div\n      data-variant={variant}\n      className={cn(\n        \"group/job-listing flex max-w-3xl flex-col gap-6 border-t pt-6 lg:pt-9\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction JobListingHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"job-listing-header\"\n      className={cn(\n        \"grid auto-rows-min items-start gap-x-6 gap-y-2 has-data-[slot=job-listing-action]:grid-cols-[1fr_auto] has-data-[slot=job-listing-badge]:grid-rows-[auto_auto] has-data-[slot=job-listing-description]:grid-rows-[auto_auto] has-data-[slot=job-listing-badge]:has-data-[slot=job-listing-description]:grid-rows-[auto_auto_auto]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction JobListingTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"job-listing-title\"\n      className={cn(\n        \"cn-font-heading col-start-1 text-base leading-normal font-medium text-balance group-data-[size=sm]/card:text-sm\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction JobListingDescription({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"job-listing-description\"\n      className={cn(\"col-start-1 text-sm text-pretty text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction JobListingBadge({ className, ...props }: React.ComponentProps<typeof Badge>) {\n  return (\n    <Badge\n      data-slot=\"job-listing-badge\"\n      variant=\"secondary\"\n      className={cn(\"col-start-1 justify-self-start\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction JobListingAction({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"job-listing-action\"\n      className={cn(\n        \"col-start-2 row-span-full row-start-1 self-start justify-self-end in-data-[slot=job-listing-footer]:self-end\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction JobListingContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"job-listing-content\"\n      className={cn(\"text-sm text-pretty\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction JobListingFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"job-listing-footer\"\n      className={cn(\n        \"mt-auto grid auto-rows-min items-center gap-x-6 has-data-[slot=job-listing-action]:grid-cols-[1fr_auto]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport {\n  JobListing,\n  JobListingAction,\n  JobListingBadge,\n  JobListingContent,\n  JobListingDescription,\n  JobListingFooter,\n  JobListingHeader,\n  JobListingTitle,\n};\n",
+      "type": "registry:ui",
+      "target": "@components/shadcncraft/pro-marketing/job-listing.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17897-106431",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "type": "registry:ui"
+}
