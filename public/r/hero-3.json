@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-3",
+  "title": "Hero 3 – Light background with centered content",
+  "description": "Full-bleed light-photo centered hero with embedded Top Navigation 3, heading, copy, primary CTA, and an avatar-stack social-proof line. Accepts navigation (false to hide), heading, description, and primaryLabel props; stays centered on mobile. Use for bright photo backdrops; prefer hero-2 for the dark inverted twin.",
+  "registryDependencies": [
+    "button",
+    "avatar",
+    "@shadcncraft/page-heading",
+    "@shadcncraft/top-navigation-3",
+    "@shadcncraft/avatar-stack"
+  ],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/heroes/hero-3/index.tsx",
+      "content": "\"use client\";\n\nimport {\n  TopNavigation3,\n  type TopNavigation3Props,\n} from \"@/components/shadcncraft/pro-marketing/top-navigation/top-navigation-3\";\nimport { Avatar, AvatarImage } from \"@/components/ui/avatar\";\nimport { Button } from \"@/components/ui/button\";\nimport { AvatarStack } from \"@/components/shadcncraft/pro-marketing/avatar-stack\";\nimport {\n  PageHeading,\n  PageHeadingActions,\n  PageHeadingBody,\n  PageHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/page-heading\";\n\nexport type Hero3Props = {\n  /** Section id for in-page links. */\n  anchor?: string;\n  /** Content for the embedded TopNavigation3; false hides it. */\n  navigation?: TopNavigation3Props | false;\n  heading?: string;\n  description?: string;\n  primaryLabel?: string;\n  onPrimaryAction?: () => void;\n  primaryDisabled?: boolean;\n  /** Avatar photo URLs; [] hides the stack. */\n  avatars?: string[];\n  /** Line under the avatars; \"\" hides it. */\n  socialProof?: string;\n  /** Decorative full-bleed background (inverted in dark mode). */\n  backgroundSrc?: string;\n};\n\nexport function Hero3({\n  anchor,\n  navigation,\n  heading = \"Make Better Decisions, With Ease\",\n  description = \"Acme Inc's personal AI helps you cut through the noise, speed up delivery, and stay focused without switching contexts.\",\n  primaryLabel = \"Get Started\",\n  onPrimaryAction,\n  primaryDisabled,\n  avatars = DEFAULT_AVATARS,\n  socialProof = \"Loved by 4200+ professionals\",\n  backgroundSrc = \"https://assets.shadcncraft.com/registry/pro-marketing/heroes/3.webp\",\n}: Hero3Props) {\n  return (\n    <>\n      {navigation !== false && (\n        <div className=\"sticky top-0 z-50\">\n          <TopNavigation3 {...navigation} />\n        </div>\n      )}\n\n      <section id={anchor} className=\"py-12 lg:py-20\">\n        {/* Background image */}\n        <BackgroundImage src={backgroundSrc} />\n\n        <div className=\"mx-auto max-w-7xl px-5 lg:px-8\">\n          <PageHeading alignment=\"center\" className=\"mx-auto w-full\">\n            <PageHeadingTitle>{heading}</PageHeadingTitle>\n            {description && <PageHeadingBody>{description}</PageHeadingBody>}\n            <PageHeadingActions>\n              <Button onClick={onPrimaryAction} disabled={primaryDisabled}>\n                {primaryLabel}\n              </Button>\n            </PageHeadingActions>\n\n            {/* Avatar Stack */}\n            {(avatars.length > 0 || socialProof) && (\n              <div className=\"flex flex-col items-center gap-2 pt-5 lg:pt-9\">\n                {avatars.length > 0 && (\n                  <AvatarStack>\n                    {avatars.map((avatar, index) => (\n                      <Avatar key={index}>\n                        <AvatarImage src={avatar} />\n                      </Avatar>\n                    ))}\n                  </AvatarStack>\n                )}\n                {socialProof && (\n                  <span className=\"text-xs text-muted-foreground\">{socialProof}</span>\n                )}\n              </div>\n            )}\n          </PageHeading>\n        </div>\n      </section>\n    </>\n  );\n}\n\nfunction BackgroundImage({ src }: { src: string }) {\n  // Replace with your own background images\n  return (\n    <div\n      className=\"pointer-events-none absolute inset-0 z-[-1] overflow-clip\"\n      aria-hidden=\"true\"\n    >\n      <img\n        src={src}\n        alt=\"\"\n        className=\"absolute inset-0 size-full object-cover dark:invert\"\n      />\n    </div>\n  );\n}\n\nconst DEFAULT_AVATARS = [\n  \"https://assets.shadcncraft.com/images/registry/person-3.webp\",\n  \"https://assets.shadcncraft.com/images/registry/person-1.webp\",\n  \"https://assets.shadcncraft.com/images/registry/person-6.webp\",\n  \"https://assets.shadcncraft.com/images/registry/person-5.webp\",\n  \"https://assets.shadcncraft.com/images/registry/person-4.webp\",\n  \"https://assets.shadcncraft.com/images/registry/person-2.webp\",\n];\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/heroes/hero-3/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "previewWidth": "narrow",
+    "figmaNodeId": "17936-107791",
+    "addedAt": "2025-12-05",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["heroes"],
+  "type": "registry:block"
+}

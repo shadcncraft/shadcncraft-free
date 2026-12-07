@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-table-1",
+  "title": "Pricing Table 1",
+  "description": "A three-column current-versus-target plan comparison using native Table primitives. Headers have symmetric Pro padding and the target column has a continuous muted highlight. Fluid columns wrap at mobile widths.",
+  "registryDependencies": ["table"],
+  "files": [
+    {
+      "path": "components/pro-marketing/pricing-table/pricing-table-1.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from \"@/components/ui/table\";\n\nexport interface PricingComparisonRow {\n  label: string;\n  current: ReactNode;\n  target: ReactNode;\n}\n\nexport function PricingTable1({\n  currentPlan,\n  targetPlan,\n  rows,\n  featuresLabel = \"Features\",\n  className,\n}: {\n  currentPlan: string;\n  targetPlan: string;\n  rows: PricingComparisonRow[];\n  /** Heading of the first column. */\n  featuresLabel?: string;\n  className?: string;\n}) {\n  return (\n    <div className={cn(\"min-w-0 shrink-0\", className)}>\n      <Table className=\"w-full table-fixed border-separate border-spacing-0 text-sm\">\n        <caption className=\"sr-only\">\n          Compare {currentPlan} with {targetPlan}\n        </caption>\n        <colgroup>\n          <col className=\"w-[42.857%] lg:w-auto\" />\n          <col className=\"w-[28.571%] lg:w-33\" />\n          <col className=\"w-[28.571%] lg:w-33\" />\n        </colgroup>\n        <TableHeader>\n          <TableRow className=\"border-0 hover:bg-transparent\">\n            <TableHead\n              scope=\"col\"\n              className=\"h-auto border-b py-4 ps-0 pe-1 font-normal wrap-anywhere whitespace-normal text-muted-foreground\"\n            >\n              {featuresLabel}\n            </TableHead>\n            <TableHead\n              scope=\"col\"\n              className=\"h-auto border-b px-2 py-4 font-normal wrap-anywhere whitespace-normal text-muted-foreground lg:px-3\"\n            >\n              {currentPlan}\n            </TableHead>\n            <TableHead\n              scope=\"col\"\n              className=\"h-auto rounded-t-lg border-b bg-muted px-4 py-4 font-medium wrap-anywhere whitespace-normal lg:px-6\"\n            >\n              {targetPlan}\n            </TableHead>\n          </TableRow>\n        </TableHeader>\n        <TableBody>\n          {rows.map((row, index) => (\n            <TableRow key={row.label} className=\"border-0 hover:bg-transparent\">\n              <TableHead\n                scope=\"row\"\n                className={cn(\n                  \"h-auto ps-0 pe-1 pt-3 pb-0 align-top font-normal wrap-anywhere whitespace-normal\",\n                  index === rows.length - 1 && \"pb-4\"\n                )}\n              >\n                {row.label}\n              </TableHead>\n              <TableCell\n                className={cn(\n                  \"px-2 pt-3 pb-0 align-top wrap-anywhere whitespace-normal text-muted-foreground lg:px-3\",\n                  index === rows.length - 1 && \"pb-4\"\n                )}\n              >\n                {row.current}\n              </TableCell>\n              <TableCell\n                className={cn(\n                  \"bg-muted px-4 pt-3 pb-0 align-top wrap-anywhere whitespace-normal lg:px-6\",\n                  index === rows.length - 1 && \"rounded-b-lg pb-4\"\n                )}\n              >\n                {row.target}\n              </TableCell>\n            </TableRow>\n          ))}\n        </TableBody>\n      </Table>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/pricing-table-1.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "274494-566413",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["pricing-table"],
+  "type": "registry:component"
+}

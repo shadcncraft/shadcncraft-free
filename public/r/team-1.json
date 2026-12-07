@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "team-1",
+  "title": "Team 1 – Centered team roster grid",
+  "description": "Centered team grid placing a heading and intro above evenly spaced member profile cards across four columns at lg, three at md, and two on phones. Accepts tagline, heading, description, and members props. Use for standard team rosters; prefer team-2 to pair a split intro and CTA beside the grid.",
+  "registryDependencies": ["@shadcncraft/section-heading", "@shadcncraft/profile-card"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/team/team-1/index.tsx",
+      "content": "import {\n  ProfileCard,\n  ProfileCardAvatar,\n  ProfileCardBody,\n  ProfileCardDetails,\n  ProfileCardName,\n  ProfileCardVerifiedBadge,\n} from \"@/components/shadcncraft/pro-marketing/profile-card\";\nimport {\n  SectionHeading,\n  SectionHeadingBody,\n  SectionHeadingTagline,\n  SectionHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/section-heading\";\n\nexport type Team1Member = {\n  name: string;\n  title: string;\n  imageSrc: string;\n  /** Shows the verified badge after the name; defaults to true. */\n  verified?: boolean;\n};\n\nexport type Team1Props = {\n  /** Section id for in-page links. */\n  anchor?: string;\n  tagline?: string;\n  heading?: string;\n  description?: string;\n  members?: Team1Member[];\n};\n\nexport function Team1({\n  anchor,\n  tagline = \"Our Team\",\n  heading = \"Meet the Team\",\n  description = \"The people behind Acme AI are builders, designers, and problem-solvers dedicated to helping you work smarter every day.\",\n  members = teamMembersData,\n}: Team1Props = {}) {\n  return (\n    <section id={anchor} className=\"py-6 lg:py-20\">\n      <div className=\"mx-auto flex max-w-7xl flex-col gap-16 px-6 lg:gap-20 lg:px-10\">\n        {/* Section Heading */}\n        <SectionHeading alignment=\"center\" className=\"mx-auto w-full max-w-3xl\">\n          {tagline && <SectionHeadingTagline>{tagline}</SectionHeadingTagline>}\n          <SectionHeadingTitle>{heading}</SectionHeadingTitle>\n          {description && <SectionHeadingBody>{description}</SectionHeadingBody>}\n        </SectionHeading>\n\n        {/* Team Members */}\n        <div className=\"grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-10\">\n          {members.map((member, index) => (\n            <ProfileCard key={`${member.name}-${index}`} variant=\"vertical\">\n              <ProfileCardAvatar\n                src={member.imageSrc}\n                name={member.name}\n                className=\"size-24\"\n              />\n              <ProfileCardDetails>\n                <ProfileCardName>\n                  {member.name}{\" \"}\n                  {member.verified !== false && <ProfileCardVerifiedBadge />}\n                </ProfileCardName>\n                <ProfileCardBody>{member.title}</ProfileCardBody>\n              </ProfileCardDetails>\n            </ProfileCard>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nconst teamMembersData: Team1Member[] = [\n  {\n    name: \"Sophie Tan\",\n    title: \"Founder & CEO\",\n    imageSrc: \"https://assets.shadcncraft.com/registry/pro-marketing/team/v2/1.webp\",\n  },\n  {\n    name: \"Liam Johnson\",\n    title: \"Chief Technology Officer\",\n    imageSrc: \"https://assets.shadcncraft.com/registry/pro-marketing/team/v2/2.webp\",\n  },\n  {\n    name: \"Ava Smith\",\n    title: \"Head of Marketing\",\n    imageSrc: \"https://assets.shadcncraft.com/registry/pro-marketing/team/v2/3.webp\",\n  },\n  {\n    name: \"Noah Brown\",\n    title: \"Product Manager\",\n    imageSrc: \"https://assets.shadcncraft.com/registry/pro-marketing/team/v2/4.webp\",\n  },\n  {\n    name: \"Emma Wilson\",\n    title: \"Lead Designer\",\n    imageSrc: \"https://assets.shadcncraft.com/registry/pro-marketing/team/v2/5.webp\",\n  },\n  {\n    name: \"Oliver Lee\",\n    title: \"Data Analyst\",\n    imageSrc: \"https://assets.shadcncraft.com/registry/pro-marketing/team/v2/6.webp\",\n  },\n  {\n    name: \"Mia Davis\",\n    title: \"Customer Success Manager\",\n    imageSrc: \"https://assets.shadcncraft.com/registry/pro-marketing/team/v2/7.webp\",\n  },\n  {\n    name: \"Lucas Rodriguez\",\n    title: \"Software Engineer\",\n    imageSrc: \"https://assets.shadcncraft.com/registry/pro-marketing/team/v2/8.webp\",\n  },\n];\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/team/team-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17859-93589",
+    "addedAt": "2025-10-21",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["team"],
+  "type": "registry:block"
+}

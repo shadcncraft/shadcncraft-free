@@ -3,15 +3,28 @@
   "name": "index",
   "dependencies": [
     "class-variance-authority",
-    "lucide-react"
+    "radix-ui"
   ],
   "devDependencies": [
-    "tw-animate-css"
+    "tw-animate-css",
+    "shadcn"
   ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "cssVars": {},
   "css": {
+    "@import \"tw-animate-css\"": {},
+    "@import \"shadcn/tailwind.css\"": {},
     "@layer base": {
-      "button": {
-        "cursor": "pointer"
+      "*": {
+        "@apply border-border outline-ring/50": {}
+      },
+      "body": {
+        "@apply bg-background font-sans text-foreground antialiased": {}
+      },
+      "button:not(:disabled), [role=\"button\"]:not(:disabled)": {
+        "@apply cursor-pointer": {}
       }
     }
   },

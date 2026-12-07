@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric",
+  "title": "Metric",
+  "description": "A component that displays large stats with a sub-label for context. This component is designed to highlight performance or usage data.",
+  "registryDependencies": ["button"],
+  "files": [
+    {
+      "path": "components/shadcncraft/pro-marketing/metric.tsx",
+      "content": "import * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Button } from \"@/components/ui/button\";\n\nfunction Metric({\n  className,\n  size = \"default\",\n  alignment = \"left\",\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  size?: \"default\" | \"lg\";\n  alignment?: \"left\" | \"center\";\n}) {\n  return (\n    <div\n      data-slot=\"metric\"\n      data-size={size}\n      data-alignment={alignment}\n      className={cn(\n        \"group/metric flex max-w-xl flex-col items-start gap-y-0.5 data-[alignment=center]:gap-y-1.5 data-[alignment=left]:ps-6\",\n        \"data-[alignment=left]:border-s\",\n        \"data-[alignment=center]:items-center data-[alignment=center]:text-center\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction MetricLabel({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"metric-label\"\n      className={cn(\n        \"cn-font-heading text-3xl font-medium tracking-tight group-data-[size=lg]/metric:text-5xl\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction MetricSubLabel({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"metric-description\"\n      className={cn(\"text-base text-pretty text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction MetricActionButton({\n  className,\n  ...props\n}: React.ComponentProps<typeof Button>) {\n  return (\n    <Button\n      data-slot=\"metric-action-button\"\n      variant=\"link\"\n      className={cn(\"px-0!\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Metric, MetricActionButton, MetricLabel, MetricSubLabel };\n",
+      "type": "registry:ui",
+      "target": "@components/shadcncraft/pro-marketing/metric.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17897-105890",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "type": "registry:ui"
+}

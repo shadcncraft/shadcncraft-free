@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-3",
+  "title": "Pricing 3 – Single plan spotlight",
+  "description": "Single-plan pricing section centering one wide card with badge, price, CTA, multi-column feature list, and tax note without a billing toggle. Accepts tagline, heading, description, and plan props; stays full width on mobile. Use for one-price products; prefer pricing-6 for a monthly/yearly toggle.",
+  "registryDependencies": [
+    "button",
+    "@shadcncraft/section-heading",
+    "@shadcncraft/pricing-card-1"
+  ],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/pricing/pricing-3/index.tsx",
+      "content": "import {\n  PricingCard1,\n  pricingCardIcons,\n  type PricingCardIcon,\n} from \"@/components/shadcncraft/pro-marketing/pricing-card-1\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { Button } from \"@/components/ui/button\";\nimport {\n  SectionHeading,\n  SectionHeadingBody,\n  SectionHeadingTagline,\n  SectionHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/section-heading\";\n\nexport type Pricing3Plan = {\n  /** Stable id passed to onPlanAction's host action (selectedPlan). */\n  id: string;\n  title: string;\n  description?: string;\n  icon?: PricingCardIcon;\n  /** Display price, such as \"$29\" or \"Custom\". */\n  amount: string;\n  /** Defaults to \"Per month\". */\n  billingPeriod?: string;\n  features?: string[];\n  /** Button label; defaults to \"Get started\". */\n  ctaLabel?: string;\n  mostPopular?: boolean;\n  /** Badge text; defaults to \"Most Popular\" on the most popular plan. */\n  badge?: string;\n};\n\nexport type Pricing3Props = {\n  /** Section id for in-page links. */\n  anchor?: string;\n  tagline?: string;\n  heading?: string;\n  description?: string;\n  plan?: Pricing3Plan;\n  /** Line under each price; omit for \"Plus local taxes\", \"\" hides it. */\n  taxNote?: string;\n  onPlanAction?: (plan: Pricing3Plan, index: number) => void;\n  planActionsDisabled?: boolean;\n};\n\nexport function Pricing3({\n  anchor,\n  tagline = \"Pricing\",\n  heading = \"Simple Pricing, Smarter Work\",\n  description = \"Acme Inc. has a plan designed to help you move faster.\",\n  plan = defaultPlan,\n  taxNote,\n  onPlanAction,\n  planActionsDisabled,\n}: Pricing3Props = {}) {\n  return (\n    <section id={anchor} className=\"py-6 lg:py-20\">\n      <div className=\"mx-auto flex max-w-7xl flex-col gap-16 px-5 lg:px-8\">\n        {/* Section Heading */}\n        <SectionHeading alignment=\"center\" className=\"mx-auto w-full max-w-3xl\">\n          {tagline && <SectionHeadingTagline>{tagline}</SectionHeadingTagline>}\n          <SectionHeadingTitle>{heading}</SectionHeadingTitle>\n          {description && <SectionHeadingBody>{description}</SectionHeadingBody>}\n        </SectionHeading>\n\n        <PricingCard1\n          key={plan.id}\n          className=\"mx-auto w-full\"\n          mostPopular={plan.mostPopular}\n          badge={plan.badge ? <Badge>{plan.badge}</Badge> : undefined}\n          icon={plan.icon && pricingCardIcons[plan.icon]}\n          title={plan.title}\n          description={plan.description}\n          amount={plan.amount}\n          billingPeriod={plan.billingPeriod ?? \"Per month\"}\n          features={plan.features?.map((feature) => ({ text: feature }))}\n          taxNote={taxNote}\n          button={\n            <Button\n              size=\"lg\"\n              disabled={planActionsDisabled}\n              onClick={onPlanAction && (() => onPlanAction(plan, 0))}\n            >\n              {plan.ctaLabel ?? \"Get started\"}\n            </Button>\n          }\n        />\n      </div>\n    </section>\n  );\n}\n\nconst defaultPlan: Pricing3Plan = {\n  id: \"starter\",\n  icon: \"star\",\n  title: \"Starter\",\n  description: \"For individuals who want AI assistance in their daily workflow.\",\n  amount: \"$10\",\n  features: [\n    \"Unlimited projects\",\n    \"AI-powered insights\",\n    \"Real-time collaboration\",\n    \"Seamless integrations\",\n    \"Priority support\",\n  ],\n};\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/pricing/pricing-3/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "previewWidth": "narrow",
+    "figmaNodeId": "17859-92210",
+    "addedAt": "2025-10-23",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["pricing"],
+  "type": "registry:block"
+}

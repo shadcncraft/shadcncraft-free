@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-category-card-1",
+  "title": "Product Category Card 1",
+  "description": "A category tile with a photo under a dark gradient overlay and its title and description pinned to the bottom, composed from parts.",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/pro-ecommerce/product-category-card/product-category-card-1.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\nfunction ProductCategoryCard({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"product-category-card\"\n      className={cn(\"relative h-85.5 w-75 overflow-hidden rounded-xl\", className)}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n}\n\nfunction ProductCategoryCardImage({\n  className,\n  src,\n  alt,\n  ...props\n}: React.ComponentProps<\"img\">) {\n  return (\n    <img\n      data-slot=\"product-category-card-image\"\n      className={cn(\"absolute inset-0 size-full object-cover\", className)}\n      src={src}\n      alt={alt}\n      {...props}\n    />\n  );\n}\n\nfunction ProductCategoryCardOverlay({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"product-category-card-overlay\"\n      className={cn(\n        \"pointer-events-none absolute inset-0 bg-linear-to-b from-transparent from-50% to-black/80\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ProductCategoryCardContent({\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"product-category-card-content\"\n      className={cn(\"absolute inset-0 flex flex-col justify-end p-6\", className)}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n}\n\ntype TitleElements = \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\";\n\nfunction ProductCategoryCardTitle<T extends TitleElements = \"h3\">({\n  as,\n  className,\n  ...props\n}: React.ComponentProps<T> & { as?: T }) {\n  const Comp = as ?? \"h3\";\n\n  return (\n    <Comp\n      data-slot=\"product-category-card-title\"\n      className={cn(\"text-2xl font-medium tracking-tight text-white\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction ProductCategoryCardDescription({\n  className,\n  ...props\n}: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"product-category-card-description\"\n      className={cn(\"text-sm text-white/90\", className)}\n      {...props}\n    />\n  );\n}\n\nexport {\n  ProductCategoryCard,\n  ProductCategoryCardContent,\n  ProductCategoryCardDescription,\n  ProductCategoryCardImage,\n  ProductCategoryCardOverlay,\n  ProductCategoryCardTitle,\n};\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-ecommerce/product-category-card-1.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "82475-6238",
+    "bundle": "pro-ecommerce"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["product-category-card"],
+  "type": "registry:component"
+}

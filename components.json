@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/styles/globals.css",
+    "css": "app/globals.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
@@ -19,6 +19,6 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@shadcraft": "https://free.shadcraft.com/r/{name}.json"
+    "@shadcncraft": "https://shadcncraft.com/r/{style}/{name}.json"
   }
 }

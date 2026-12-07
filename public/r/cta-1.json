@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-1",
+  "title": "CTA 1 – Centered headline with stacked actions",
+  "description": "Minimal centered call to action pairing a heading, body copy, and two side-by-side buttons with no background panel or media. Accepts heading, description, button labels, and action callbacks; buttons stack full width on mobile. Use for quiet editorial breaks; prefer cta-3 for a high-contrast shader panel.",
+  "registryDependencies": ["button", "@shadcncraft/section-heading"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/cta/cta-1/index.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"@/components/ui/button\";\nimport {\n  SectionHeading,\n  SectionHeadingActions,\n  SectionHeadingBody,\n  SectionHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/section-heading\";\n\nexport type CTA1Props = {\n  heading?: string;\n  description?: string;\n  primaryLabel?: string;\n  secondaryLabel?: string;\n  onPrimaryAction?: () => void;\n  onSecondaryAction?: () => void;\n  primaryDisabled?: boolean;\n  secondaryDisabled?: boolean;\n};\n\nexport function CTA1({\n  heading = \"Ready to work smarter with AI?\",\n  description = \"Start today and see how Acme Inc. helps you finish projects faster, with clarity and focus at every step.\",\n  primaryLabel = \"Start free trial\",\n  secondaryLabel = \"Book a demo\",\n  onPrimaryAction,\n  onSecondaryAction,\n  primaryDisabled,\n  secondaryDisabled,\n}: CTA1Props = {}) {\n  return (\n    <section className=\"py-6 lg:py-20\">\n      <div className=\"mx-auto max-w-7xl px-5 lg:px-8\">\n        {/* Section Heading */}\n        <SectionHeading alignment=\"center\">\n          <SectionHeadingTitle>{heading}</SectionHeadingTitle>\n\n          <SectionHeadingBody>{description}</SectionHeadingBody>\n\n          <SectionHeadingActions>\n            <Button type=\"button\" onClick={onPrimaryAction} disabled={primaryDisabled}>\n              {primaryLabel}\n            </Button>\n            <Button\n              variant=\"secondary\"\n              type=\"button\"\n              onClick={onSecondaryAction}\n              disabled={secondaryDisabled}\n            >\n              {secondaryLabel}\n            </Button>\n          </SectionHeadingActions>\n        </SectionHeading>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/cta/cta-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "previewWidth": "narrow",
+    "figmaNodeId": "17859-92345",
+    "addedAt": "2025-10-18",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["cta"],
+  "type": "registry:block"
+}

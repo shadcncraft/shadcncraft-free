@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-category-1",
+  "title": "Product Category 1 – Category navigation grid with immersive hero imagery",
+  "description": "Three-column category grid of fixed-height image cards with dark gradient overlays and bottom-left titles and descriptions. Accepts heading, categories, and onCategorySelect props for link or callback navigation; collapses to one column below md. Use for visual overlay tiles; prefer product-category-2 for labels below images.",
+  "registryDependencies": [
+    "@shadcncraft/product-category-card-1",
+    "@shadcncraft/section-heading"
+  ],
+  "files": [
+    {
+      "path": "blocks/pro-ecommerce/product-category/product-category-1/index.tsx",
+      "content": "\"use client\";\n\nimport {\n  ProductCategoryCard,\n  ProductCategoryCardContent,\n  ProductCategoryCardDescription,\n  ProductCategoryCardImage,\n  ProductCategoryCardOverlay,\n  ProductCategoryCardTitle,\n} from \"@/components/shadcncraft/pro-ecommerce/product-category-card-1\";\nimport {\n  SectionHeading,\n  SectionHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/section-heading\";\n\nexport type ProductCategory1Category = {\n  title: string;\n  description?: string;\n  imageSrc: string;\n  /** Defaults to the title. */\n  imageAlt?: string;\n  href?: string;\n};\n\nexport type ProductCategory1Props = {\n  /** Id of the root element, for in-page links. */\n  anchor?: string;\n  heading?: string;\n  categories?: ProductCategory1Category[];\n  /** Called when a category is clicked, instead of following its href. */\n  onCategorySelect?: (category: ProductCategory1Category, index: number) => void;\n};\n\nexport function ProductCategory1({\n  anchor,\n  heading = \"Categories\",\n  categories = CATEGORIES,\n  onCategorySelect,\n}: ProductCategory1Props = {}) {\n  const select =\n    (category: ProductCategory1Category, index: number) =>\n    (event: React.MouseEvent<HTMLAnchorElement>) => {\n      if (!onCategorySelect) return;\n      event.preventDefault();\n      onCategorySelect(category, index);\n    };\n\n  return (\n    <div id={anchor} className=\"container px-8 py-6 md:py-20\">\n      <div className=\"flex flex-col gap-5 md:gap-9\">\n        <SectionHeading alignment=\"left\" size=\"sm\">\n          <SectionHeadingTitle>{heading}</SectionHeadingTitle>\n        </SectionHeading>\n\n        <div className=\"grid gap-5 md:grid-cols-3 md:gap-9\">\n          {categories.map((category, index) => (\n            <a\n              key={category.title}\n              href={category.href ?? \"#\"}\n              onClick={select(category, index)}\n              className=\"flex\"\n            >\n              <ProductCategoryCard className=\"h-108 w-full\">\n                <ProductCategoryCardImage\n                  src={category.imageSrc}\n                  alt={category.imageAlt ?? category.title}\n                />\n                <ProductCategoryCardOverlay />\n                <ProductCategoryCardContent>\n                  <ProductCategoryCardTitle>{category.title}</ProductCategoryCardTitle>\n                  <ProductCategoryCardDescription>\n                    {category.description}\n                  </ProductCategoryCardDescription>\n                </ProductCategoryCardContent>\n              </ProductCategoryCard>\n            </a>\n          ))}\n        </div>\n      </div>\n    </div>\n  );\n}\n\nconst CATEGORIES: ProductCategory1Category[] = [\n  {\n    title: \"Last Pieces\",\n    description: \"Shop now before it's too late\",\n    imageSrc:\n      \"https://assets.shadcncraft.com/registry/pro-ecommerce/product-category/1.webp\",\n  },\n  {\n    title: \"New Arrivals\",\n    description: \"Discover the latest arrivals\",\n    imageSrc:\n      \"https://assets.shadcncraft.com/registry/pro-ecommerce/product-category/2.webp\",\n  },\n  {\n    title: \"Accessories\",\n    description: \"Hats, belts, stockings and more\",\n    imageSrc:\n      \"https://assets.shadcncraft.com/registry/pro-ecommerce/product-category/3.webp\",\n  },\n];\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-ecommerce/product-category/product-category-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "82475-7006",
+    "addedAt": "2026-03-24",
+    "bundle": "pro-ecommerce"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["product-category"],
+  "type": "registry:block"
+}

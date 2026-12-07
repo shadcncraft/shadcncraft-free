@@ -1,0 +1,9 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "design-system",
+  "registryDependencies": ["@shadcncraft/style", "@shadcncraft/semantic-tokens"],
+  "files": [],
+  "cssVars": {},
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "type": "registry:style"
+}

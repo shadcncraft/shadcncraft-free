@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-item-1",
+  "title": "Progress Item 1",
+  "description": "A single step within a progress sequence used to show order, status, and context. Combines a step indicator with a title and optional description, supporting active, pending, and completed states. Designed to stack vertically for onboarding flows, checklists, and multi-step processes where clarity and scanability matter.",
+  "files": [
+    {
+      "path": "components/pro-application/progress-item/progress-item-1.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { cn } from \"@/lib/utils\";\n\nfunction ProgressItem({\n  direction = \"horizontal\",\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  direction?: \"horizontal\" | \"vertical\";\n}) {\n  return (\n    <div\n      data-slot=\"progress-item\"\n      data-direction={direction}\n      className={cn(\n        \"group/progress flex flex-1 flex-col gap-4 data-[direction=vertical]:flex-row\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ProgressItemHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"progress-item-header\"\n      className={cn(\n        \"flex items-center gap-1 group-data-[direction=vertical]/progress:flex-col\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nconst progressItemIndicatorVariants = cva(\n  \"flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-medium [&_svg:not([class*='size-'])]:size-3\",\n  {\n    variants: {\n      variant: {\n        default: \"border-transparent bg-primary text-primary-foreground\",\n        outline: \"text-foreground\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  }\n);\n\nfunction ProgressItemIndicator({\n  className,\n  variant,\n  ...props\n}: React.ComponentProps<\"div\"> & VariantProps<typeof progressItemIndicatorVariants>) {\n  return (\n    <div\n      data-slot=\"progress-item-indicator\"\n      className={cn(progressItemIndicatorVariants({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\nfunction ProgressItemContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"progress-item-content\"\n      className={cn(\n        \"space-y-1 pe-4 group-data-[direction=vertical]/progress:pb-8\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ProgressItemTitle({ className, ...props }: React.ComponentProps<\"h4\">) {\n  return (\n    <h4\n      data-slot=\"progress-item-title\"\n      className={cn(\"font-medium\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction ProgressItemDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"progress-item-description\"\n      className={cn(\"text-sm text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction ProgressItemSeparator({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      role=\"none\"\n      data-slot=\"progress-item-separator\"\n      className={cn(\n        \"h-px w-full flex-1 shrink-0 bg-border group-data-[direction=vertical]/progress:h-full group-data-[direction=vertical]/progress:w-px\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport {\n  ProgressItem,\n  ProgressItemContent,\n  ProgressItemDescription,\n  ProgressItemHeader,\n  ProgressItemIndicator,\n  progressItemIndicatorVariants,\n  ProgressItemSeparator,\n  ProgressItemTitle,\n};\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-application/progress-item-1.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "50385-40557",
+    "bundle": "pro-application"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["progress-item"],
+  "type": "registry:component"
+}

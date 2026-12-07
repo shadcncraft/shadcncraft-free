@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cart-item-1",
+  "title": "Cart Item 1",
+  "description": "A cart line with a thumbnail, title, price and description beside a quantity stepper and an optional Remove button, both disabled while an update is pending.",
+  "registryDependencies": ["button", "button-group"],
+  "files": [
+    {
+      "path": "components/pro-ecommerce/cart-item/cart-item-1.tsx",
+      "content": "\"use client\";\n\nimport { IconPlaceholder } from \"@/registry/icons/icon-placeholder\";\nimport { Button } from \"@/components/ui/button\";\nimport { ButtonGroup } from \"@/components/ui/button-group\";\n\ntype CartItem1Props = {\n  title: string;\n  price: string;\n  description: string;\n  imageSrc: string;\n  imageAlt: string;\n  quantity: number;\n\n  onQuantityChange: (quantity: number) => void;\n  onRemove?: () => void;\n  /** Disables the quantity and remove buttons, for example while an update is pending. */\n  disabled?: boolean;\n};\n\nexport function CartItem1({\n  title,\n  price,\n  description,\n  imageSrc,\n  imageAlt,\n  quantity,\n\n  onQuantityChange,\n  onRemove,\n  disabled,\n}: CartItem1Props) {\n  const handleDecrement = () => {\n    if (quantity > 1) {\n      onQuantityChange?.(quantity - 1);\n    }\n  };\n\n  const handleIncrement = () => {\n    onQuantityChange?.(quantity + 1);\n  };\n\n  return (\n    <div className=\"flex gap-6\">\n      <div className=\"relative h-25.5 w-22.5 shrink-0 overflow-hidden rounded-xl\">\n        <img src={imageSrc} alt={imageAlt} className=\"size-full object-cover\" />\n      </div>\n\n      <div className=\"flex flex-1 flex-col gap-6\">\n        <div className=\"flex flex-col gap-0.5\">\n          <div className=\"flex items-center justify-between gap-2 font-medium\">\n            <span className=\"line-clamp-2\">{title}</span>\n            <span>{price}</span>\n          </div>\n\n          <p className=\"line-clamp-2 text-sm text-muted-foreground\">{description}</p>\n        </div>\n\n        <div className=\"flex flex-wrap items-center justify-between gap-4\">\n          <ButtonGroup>\n            <Button\n              type=\"button\"\n              className=\"w-8 border-e-0\"\n              variant=\"outline\"\n              size=\"sm\"\n              onClick={handleDecrement}\n              disabled={disabled || quantity <= 1}\n              aria-label=\"Decrease quantity\"\n            >\n              -\n            </Button>\n\n            <Button\n              type=\"button\"\n              className=\"w-8 border-s! tabular-nums select-none disabled:opacity-100\"\n              variant=\"outline\"\n              size=\"sm\"\n              disabled\n            >\n              {quantity}\n            </Button>\n\n            <Button\n              type=\"button\"\n              className=\"w-8\"\n              variant=\"outline\"\n              size=\"sm\"\n              onClick={handleIncrement}\n              disabled={disabled}\n              aria-label=\"Increase quantity\"\n            >\n              +\n            </Button>\n          </ButtonGroup>\n\n          {onRemove && (\n            <Button\n              type=\"button\"\n              className=\"px-0!\"\n              variant=\"link\"\n              size=\"sm\"\n              onClick={onRemove}\n              disabled={disabled}\n            >\n              <IconPlaceholder\n                lucide=\"Trash2Icon\"\n                tabler=\"IconTrash\"\n                hugeicons=\"Delete02Icon\"\n                phosphor=\"TrashIcon\"\n                remixicon=\"RiDeleteBinLine\"\n              />\n              Remove\n            </Button>\n          )}\n        </div>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-ecommerce/cart-item-1.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "83714-9975",
+    "bundle": "pro-ecommerce"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["cart-item"],
+  "type": "registry:component"
+}

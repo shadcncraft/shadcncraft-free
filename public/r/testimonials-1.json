@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-1",
+  "title": "Testimonial 1 – Single feature quote",
+  "description": "Minimal large-quote testimonial framing one long quote between oversized quotation marks above a profile card and date without ratings or portraits. Accepts quote, name, title, date, and imageSrc props; stays single-column on mobile. Use for quiet editorial quotes; prefer testimonials-2 to add star ratings.",
+  "registryDependencies": ["@shadcncraft/profile-card"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/testimonials/testimonials-1/index.tsx",
+      "content": "import {\n  ProfileCard,\n  ProfileCardAvatar,\n  ProfileCardDetails,\n} from \"@/components/shadcncraft/pro-marketing/profile-card\";\n\ninterface Testimonials1Props {\n  quote?: string;\n  name?: string;\n  title?: string;\n  date?: string;\n  imageSrc?: string;\n}\n\nexport function Testimonials1({\n  quote = \"Acme Inc. has completely streamlined the way I work. I can move between projects without losing momentum, and decisions are clearer and faster than ever.\",\n  name = \"Alex Morgan\",\n  title = \"Product Manager\",\n  date = \"June 2025\",\n  imageSrc = \"https://assets.shadcncraft.com/images/registry/person-2.webp\",\n}: Testimonials1Props) {\n  return (\n    <section className=\"py-6 lg:py-20\">\n      <div className=\"mx-auto max-w-5xl px-5 lg:px-8\">\n        {/* Testimonial Quote */}\n        <div className=\"flex w-full flex-col\">\n          <div className=\"text-2xl font-medium text-muted-foreground lg:text-4xl\">“</div>\n          <blockquote className=\"text-2xl tracking-tight lg:text-4xl\">\n            {quote.trim()}\n          </blockquote>\n          <div className=\"self-end text-2xl font-medium text-muted-foreground lg:text-4xl\">\n            ”\n          </div>\n        </div>\n\n        {/* Testimonial Profile Card */}\n        <ProfileCard>\n          <ProfileCardAvatar src={imageSrc} name={name} className=\"size-12\" />\n          <ProfileCardDetails name={`${name}, ${title}`} body={date} />\n        </ProfileCard>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/testimonials/testimonials-1/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "previewWidth": "narrow",
+    "figmaNodeId": "17936-108064",
+    "addedAt": "2025-12-12",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["testimonials"],
+  "type": "registry:block"
+}

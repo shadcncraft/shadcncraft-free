@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faqs-3",
+  "title": "FAQ 3 – Wide accordion with stacked mobile preview",
+  "description": "Full-width centered FAQ accordion under a section heading expanding one answer at a time. Accepts anchor, heading, and faqs props; keeps full width with tighter rows on mobile. Use for standard landing-page FAQs; prefer faqs-4 for a narrower max-w-2xl reading column with a support link.",
+  "registryDependencies": ["accordion", "@shadcncraft/section-heading"],
+  "files": [
+    {
+      "path": "blocks/pro-marketing/faqs/faqs-3/index.tsx",
+      "content": "import {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from \"@/components/ui/accordion\";\nimport {\n  SectionHeading,\n  SectionHeadingTitle,\n} from \"@/components/shadcncraft/pro-marketing/section-heading\";\n\nexport type FAQs3Item = {\n  question: string;\n  answer: string;\n};\n\nexport type FAQs3Props = {\n  /** Section id for in-page links. */\n  anchor?: string;\n  heading?: string;\n  faqs?: FAQs3Item[];\n};\n\nexport function FAQs3({\n  anchor,\n  heading = \"Your questions answered\",\n  faqs = defaultFaqs,\n}: FAQs3Props = {}) {\n  return (\n    <section id={anchor} className=\"py-12 lg:py-20\">\n      <div className=\"mx-auto flex max-w-7xl flex-col gap-16 px-5 lg:px-8\">\n        {/* Section Heading */}\n        <SectionHeading>\n          <SectionHeadingTitle>{heading}</SectionHeadingTitle>\n        </SectionHeading>\n\n        {/* FAQs */}\n        <Accordion type=\"single\" defaultValue=\"0\">\n          {faqs.map((faq, index) => (\n            <AccordionItem key={`${faq.question}-${index}`} value={index.toString()}>\n              <AccordionTrigger className=\"text-base\">{faq.question}</AccordionTrigger>\n              <AccordionContent className=\"h-auto max-w-2xl text-foreground/75\">\n                {faq.answer}\n              </AccordionContent>\n            </AccordionItem>\n          ))}\n        </Accordion>\n      </div>\n    </section>\n  );\n}\n\nconst defaultFaqs: FAQs3Item[] = [\n  {\n    question: \"What is Acme AI?\",\n    answer:\n      \"Acme AI is a personal AI workspace that helps individuals and teams cut context switching, gain clarity, and complete projects faster.\",\n  },\n  {\n    question: \"Who is Acme AI for?\",\n    answer:\n      \"It's built for creators, teams, and businesses of all sizes who want to streamline their workflow and make smarter decisions.\",\n  },\n  {\n    question: \"How much does it cost?\",\n    answer:\n      \"We offer flexible one-time plans starting at 199 USD. See our pricing section for details.\",\n  },\n  {\n    question: \"Do I need technical skills to use Acme AI?\",\n    answer:\n      \"Not at all. Acme AI is designed to work out of the box with minimal setup, and integrates with the tools you already use.\",\n  },\n  {\n    question: \"Can I try it before I buy?\",\n    answer: \"Yes — we offer a demo so you can see how Acme AI fits into your workflow.\",\n  },\n  {\n    question: \"How does Acme AI handle my data?\",\n    answer:\n      \"Your privacy and security are our top priority. All data is encrypted and never shared with third parties.\",\n  },\n];\n",
+      "type": "registry:component",
+      "target": "@components/shadcncraft/pro-marketing/faqs/faqs-3/index.tsx"
+    }
+  ],
+  "meta": {
+    "tier": "free",
+    "figmaNodeId": "17859-93945",
+    "addedAt": "2025-12-06",
+    "bundle": "pro-marketing"
+  },
+  "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension",
+  "categories": ["faqs"],
+  "type": "registry:block"
+}

@@ -1,55 +1,181 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "Shadcraft Free",
-  "homepage": "https://free.shadcraft.com",
+  "name": "shadcncraft-free",
+  "homepage": "https://shadcncraft.com/free",
   "items": [
     {
       "name": "index",
+      "type": "registry:style",
       "dependencies": [
         "class-variance-authority",
-        "lucide-react"
+        "radix-ui"
       ],
       "devDependencies": [
-        "tw-animate-css"
+        "tw-animate-css",
+        "shadcn"
       ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "cssVars": {},
       "css": {
+        "@import \"tw-animate-css\"": {},
+        "@import \"shadcn/tailwind.css\"": {},
         "@layer base": {
-          "button": {
-            "cursor": "pointer"
+          "*": {
+            "@apply border-border outline-ring/50": {}
+          },
+          "body": {
+            "@apply bg-background font-sans text-foreground antialiased": {}
+          },
+          "button:not(:disabled), [role=\"button\"]:not(:disabled)": {
+            "@apply cursor-pointer": {}
           }
         }
-      },
-      "type": "registry:style"
+      }
+    },
+    {
+      "name": "style",
+      "type": "registry:style",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "devDependencies": [
+        "tw-animate-css",
+        "shadcn"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "cssVars": {},
+      "css": {
+        "@import \"tw-animate-css\"": {},
+        "@import \"shadcn/tailwind.css\"": {},
+        "@layer base": {
+          "*": {
+            "@apply border-border outline-ring/50": {}
+          },
+          "body": {
+            "@apply bg-background font-sans text-foreground antialiased": {}
+          },
+          "button:not(:disabled), [role=\"button\"]:not(:disabled)": {
+            "@apply cursor-pointer": {}
+          }
+        }
+      }
     },
     {
       "name": "avatar-stack",
       "title": "Avatar Stack",
-      "description": "A component that stacks and overlaps a list of avatars.",
-      "registryDependencies": [
-        "https://free.shadcraft.com/r/index.json"
-      ],
+      "description": "A compact, visually appealing component for displaying multiple user avatars in an overlapping stack. Perfect for showing participants in a group chat, team members, or active collaborators. Supports customizable size, max visible avatars, border styling, and optional '+n' indicator for overflow. Renders gracefully from 1 to dozens of users while maintaining a small footprint.",
       "files": [
         {
-          "path": "src/registry/pro-marketing/ui/avatar-stack.tsx",
-          "type": "registry:ui"
+          "path": "components/shadcncraft/pro-marketing/avatar-stack.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/avatar-stack.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "52380-8289",
         "bundle": "pro-marketing"
       },
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "chip",
+      "title": "Chip",
+      "description": "A component that combines small text with an icon for quick callouts. This component highlights key values such as benefits, attributes, or job details.",
+      "files": [
+        {
+          "path": "components/shadcncraft/pro-marketing/chip.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/chip.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-106386",
+        "bundle": "pro-marketing"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "feature-stack",
+      "title": "Feature Stack",
+      "description": "A component that arranges an icon, header, body text, and CTA in different layout styles. This component makes features clear and actionable.",
+      "registryDependencies": [
+        "@shadcncraft/featured-icon"
+      ],
+      "files": [
+        {
+          "path": "components/shadcncraft/pro-marketing/feature-stack.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/feature-stack.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-106296",
+        "bundle": "pro-marketing"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "featured-icon",
+      "title": "Featured Icon",
+      "description": "A component that places an icon inside a styled square or circle frame for extra prominence. This component makes supporting visuals stand out in marketing layouts.",
+      "files": [
+        {
+          "path": "components/shadcncraft/pro-marketing/featured-icon.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/featured-icon.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-100009",
+        "bundle": "pro-marketing"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "job-listing",
+      "title": "Job Listing",
+      "description": "A component that displays open roles in a card format with a badge, title, short body, and feature chips. This component brings structure and clarity to careers pages.",
+      "registryDependencies": [
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "components/shadcncraft/pro-marketing/job-listing.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/job-listing.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-106431",
+        "bundle": "pro-marketing"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "marquee",
       "title": "Marquee",
       "description": "A smooth, endlessly looping scroller ideal for showcasing logos, testimonials, images, or sponsor lists. Features auto-play with customizable speed, pause-on-hover, reverse direction, and seamless loop behavior.",
-      "registryDependencies": [
-        "https://free.shadcraft.com/r/index.json"
-      ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/ui/marquee.tsx",
-          "type": "registry:ui"
+          "path": "components/shadcncraft/pro-marketing/marquee.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/marquee.tsx"
         }
       ],
       "cssVars": {
@@ -77,387 +203,2457 @@
         }
       },
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "81614-10088",
         "bundle": "pro-marketing"
       },
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "metric",
+      "title": "Metric",
+      "description": "A component that displays large stats with a sub-label for context. This component is designed to highlight performance or usage data.",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/shadcncraft/pro-marketing/metric.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/metric.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-105890",
+        "bundle": "pro-marketing"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "mobile-navigation-menu",
+      "title": "Mobile Navigation Menu",
+      "description": "A Mobile Navigation Menu component that provides expandable menus for small screens. Built based on shadcn/ui Navigation Menu component, but optimized for small screens and touch navigation.",
+      "registryDependencies": [
+        "collapsible"
+      ],
+      "files": [
+        {
+          "path": "components/shadcncraft/pro-marketing/mobile-navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/mobile-navigation-menu.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-97306",
+        "bundle": "pro-marketing"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "page-heading",
       "title": "Page Heading",
       "description": "A component that acts as the text-focused version of a hero banner. This component combines a pre-heading label, an H1 heading, supporting description text, and call-to-action buttons.",
       "registryDependencies": [
-        "@shadcraft/tagline",
-        "https://free.shadcraft.com/r/index.json"
+        "@shadcncraft/tagline"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/ui/page-heading.tsx",
-          "type": "registry:ui"
+          "path": "components/shadcncraft/pro-marketing/page-heading.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/page-heading.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "18403-114401",
         "bundle": "pro-marketing"
       },
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "placeholder-logo",
       "title": "Placeholder Logo",
       "description": "A component for that can be replaced with your brand's main logo. This component ensures layouts stay consistent before brand assets are applied.",
-      "registryDependencies": [
-        "https://free.shadcraft.com/r/index.json"
-      ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/ui/placeholder-logo.tsx",
-          "type": "registry:ui"
+          "path": "components/shadcncraft/pro-marketing/placeholder-logo.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/placeholder-logo.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-100144",
         "bundle": "pro-marketing"
       },
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "profile-card",
       "title": "Profile Card",
       "description": "An extension of the avatar component with more details on the individual. Good for blog posts etc.",
       "registryDependencies": [
-        "avatar",
-        "https://free.shadcraft.com/r/index.json"
+        "avatar"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/ui/profile-card.tsx",
-          "type": "registry:ui"
+          "path": "components/shadcncraft/pro-marketing/profile-card.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/profile-card.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-105981",
         "bundle": "pro-marketing"
       },
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "section-heading",
       "title": "Section Heading",
       "description": "A component that standardizes heading typography and spacing. This component includes a pre-heading label, main heading, and body text in different layout variants.",
       "registryDependencies": [
-        "@shadcraft/tagline",
-        "https://free.shadcraft.com/r/index.json"
+        "@shadcncraft/tagline"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/ui/section-heading.tsx",
-          "type": "registry:ui"
+          "path": "components/shadcncraft/pro-marketing/section-heading.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/section-heading.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-105935",
         "bundle": "pro-marketing"
       },
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "star-rating",
       "title": "Star Rating",
       "description": "A component that displays ratings with stars and an optional label. This component builds trust with visual feedback.",
-      "registryDependencies": [
-        "https://free.shadcraft.com/r/index.json"
-      ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/ui/star-rating.tsx",
-          "type": "registry:ui"
+          "path": "components/shadcncraft/pro-marketing/star-rating.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/star-rating.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-99964",
         "bundle": "pro-marketing"
       },
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "tagline",
       "title": "Tagline",
       "description": "A component that displays a tagline with different variants.",
-      "registryDependencies": [
-        "https://free.shadcraft.com/r/index.json"
-      ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/ui/tagline.tsx",
-          "type": "registry:ui"
+          "path": "components/shadcncraft/pro-marketing/tagline.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-marketing/tagline.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-105936",
         "bundle": "pro-marketing"
       },
-      "type": "registry:ui"
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
-      "name": "banner-10",
-      "title": "Banner 10",
+      "name": "data-table-pagination",
+      "title": "Data Table Pagination",
+      "description": "A pagination footer for TanStack Table data tables. Combines a summary line, a rows-per-page select, a page indicator, and first, previous, next and last navigation buttons. Renders a sensible default layout from a single table prop, and every part is exported so blocks can recompose the footer, swap the summary copy, or drop the edge buttons without duplicating the markup.",
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3"
+      ],
       "registryDependencies": [
         "button",
-        "https://free.shadcraft.com/r/index.json"
+        "select"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/banners/10/index.tsx",
-          "type": "registry:component",
-          "target": "components/banner-10.tsx"
+          "path": "components/shadcncraft/pro-application/data-table-pagination.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-application/data-table-pagination.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "bundle": "pro-application"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "description": "Displays a badge or a component that looks like a badge.",
+      "files": [
+        {
+          "path": "components/shadcncraft/pro-application/badge.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-application/badge.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "2814-11330",
+        "bundle": "pro-application"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "image-zoom",
+      "title": "Image Zoom",
+      "description": "Image zoom is a component that allows you to zoom in on an image.",
+      "dependencies": [
+        "react-medium-image-zoom"
+      ],
+      "files": [
+        {
+          "path": "components/shadcncraft/pro-ecommerce/image-zoom.tsx",
+          "type": "registry:ui",
+          "target": "@components/shadcncraft/pro-ecommerce/image-zoom.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "bundle": "pro-ecommerce"
+      },
+      "type": "registry:ui",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "blog-listing-card-1",
+      "title": "Blog Listing Card 1",
+      "description": "A component that displays a blog listing card in a vertical or horizontal orientation.",
+      "registryDependencies": [
+        "@shadcncraft/profile-card"
+      ],
+      "files": [
+        {
+          "path": "components/pro-marketing/blog-listing-card/blog-listing-card-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/blog-listing-card-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "50421-44458",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "blog-listing-card"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "pricing-card-1",
+      "title": "Pricing Card 1",
+      "description": "A plan card with an optional Most Popular badge, an icon, a large amount and billing period, a tax note, a feature list with optional tooltips, and a call-to-action you supply.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/pro-marketing/pricing-card/pricing-card-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/pricing-card-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17897-105845",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "pricing-card"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "pricing-table-1",
+      "title": "Pricing Table 1",
+      "description": "A three-column current-versus-target plan comparison using native Table primitives. Headers have symmetric Pro padding and the target column has a continuous muted highlight. Fluid columns wrap at mobile widths.",
+      "registryDependencies": [
+        "table"
+      ],
+      "files": [
+        {
+          "path": "components/pro-marketing/pricing-table/pricing-table-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/pricing-table-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "274494-566413",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "pricing-table"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "upgrade-modal-billing-1",
+      "title": "Upgrade Modal Billing 1",
+      "description": "Controlled monthly/yearly billing cards composed from native RadioGroup and Field primitives. Unique labels support multiple instances; caller owns selection and supplies illustrative prices.",
+      "registryDependencies": [
+        "field",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "components/pro-marketing/upgrade-modal-billing/upgrade-modal-billing-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/upgrade-modal-billing-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "upgrade-modal-billing"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "activity-feed-item-1",
+      "title": "Activity Feed Item 1",
+      "description": "A flexible feed item for displaying recent activity in a clear, scannable format. Combines an avatar, primary action text, optional supporting text, and contextual metadata such as timestamps or attachments. Designed to stack cleanly in lists, adapt to different densities, and support both lightweight updates and richer activity states without visual noise.",
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "button-group",
+        "input",
+        "empty",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "components/pro-application/activity-feed-item/activity-feed-item-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/activity-feed-item-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "50337-18245",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "activity-feed-item"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "progress-item-1",
+      "title": "Progress Item 1",
+      "description": "A single step within a progress sequence used to show order, status, and context. Combines a step indicator with a title and optional description, supporting active, pending, and completed states. Designed to stack vertically for onboarding flows, checklists, and multi-step processes where clarity and scanability matter.",
+      "files": [
+        {
+          "path": "components/pro-application/progress-item/progress-item-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/progress-item-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "50385-40557",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "progress-item"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "file-upload-card-1",
+      "title": "File Upload Card 1",
+      "description": "A self-contained upload item that shows the status of an individual file during and after upload. Supports clear states for uploading, completed, and failed files, with inline progress, file metadata, and quick actions like cancel or remove. Designed to be stacked into lists for multi-file uploads while keeping each file’s state easy to scan.",
+      "registryDependencies": [
+        "item",
+        "button",
+        "progress",
+        "@shadcncraft/semantic-tokens",
+        "@shadcncraft/featured-icon"
+      ],
+      "files": [
+        {
+          "path": "components/pro-application/file-upload-card/file-upload-card-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/file-upload-card-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "50231-18937",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "file-upload-card"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "file-upload-area-1",
+      "title": "File Upload Area 1",
+      "description": "A dedicated drop zone for selecting files via drag-and-drop or manual browsing. Communicates accepted file types and size limits up front, with clear hover and focus states to guide interaction. Designed to pair with upload lists or cards, making the start of the upload flow obvious and low-friction.",
+      "files": [
+        {
+          "path": "components/pro-application/file-upload-area/file-upload-area-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/file-upload-area-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "50132-51670",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "file-upload-area"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "cart-item-1",
+      "title": "Cart Item 1",
+      "description": "A cart line with a thumbnail, title, price and description beside a quantity stepper and an optional Remove button, both disabled while an update is pending.",
+      "registryDependencies": [
+        "button",
+        "button-group"
+      ],
+      "files": [
+        {
+          "path": "components/pro-ecommerce/cart-item/cart-item-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/cart-item-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "83714-9975",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "cart-item"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "product-category-card-1",
+      "title": "Product Category Card 1",
+      "description": "A category tile with a photo under a dark gradient overlay and its title and description pinned to the bottom, composed from parts.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/pro-ecommerce/product-category-card/product-category-card-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/product-category-card-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "82475-6238",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "product-category-card"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "product-card-1",
+      "title": "Product Card 1",
+      "description": "A product card with a tall image and optional badge, a star rating, then title, price and description over a full-width add button, aligned left or center.",
+      "registryDependencies": [
+        "@shadcncraft/star-rating"
+      ],
+      "files": [
+        {
+          "path": "components/pro-ecommerce/product-card/product-card-1.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/product-card-1.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "81858-11810",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "product-card"
+      ],
+      "type": "registry:component",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "banner-3",
+      "title": "Banner 3 – Inline announcement banner with actions",
+      "description": "A low-height horizontal banner with an icon, short announcement text, and multiple call-to-action buttons, plus a dismiss control. Designed to span the content width and draw attention without blocking layout flow. Use for product updates, launches, or time-sensitive announcements that need clear next actions.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/featured-icon"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/banners/banner-3/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/banners/banner-3/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-94327",
+        "addedAt": "2025-10-10",
         "bundle": "pro-marketing"
       },
       "categories": [
         "banners"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
-      "name": "benefits-13",
-      "title": "Benefits 13",
+      "name": "banner-10",
+      "title": "Banner 10 – Inline announcement link with icon",
+      "description": "Muted inline announcement strip with an optional icon, highlighted text, message, text link, and dismiss button. Accepts highlight, message, linkLabel, linkHref, and onDismiss props; copy wraps cleanly above or beside the link on mobile. Use for subtle page notices; prefer banner-8 for a bordered bar.",
       "registryDependencies": [
-        "card",
-        "@shadcraft/section-heading",
-        "https://free.shadcraft.com/r/index.json"
+        "button"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/benefits/13/index.tsx",
+          "path": "blocks/pro-marketing/banners/banner-10/index.tsx",
           "type": "registry:component",
-          "target": "components/benefits-13.tsx"
+          "target": "@components/shadcncraft/pro-marketing/banners/banner-10/index.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-94327",
+        "addedAt": "2026-01-10",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "banners"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "benefits-1",
+      "title": "Benefits 1 – Alternating rows with text and image",
+      "description": "Left-aligned benefits section with alternating 5fr/7fr feature rows pairing icon, title, copy, and bullet points with framed product screenshots. Accepts tagline, heading, description, and features props; stacks copy above screenshot in uniform order on mobile. Use for structured product tours; prefer benefits-3 without bullets.",
+      "registryDependencies": [
+        "@shadcncraft/section-heading",
+        "@shadcncraft/feature-stack"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/benefits/benefits-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/benefits/benefits-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-91861",
+        "addedAt": "2025-10-21",
         "bundle": "pro-marketing"
       },
       "categories": [
         "benefits"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "benefits-5",
+      "title": "Benefits 5 – Side heading with hairline icon grid",
+      "description": "Two-column split pairing a sticky heading, intro, and two actions on the left beside a bordered hairline-divided two-column icon grid on the right. Accepts tagline, heading, description, and features props; unsticks and stacks single-column on mobile. Use for boxed icon grids; prefer benefits-12 open without borders.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/section-heading",
+        "@shadcncraft/featured-icon"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/benefits/benefits-5/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/benefits/benefits-5/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-91861",
+        "addedAt": "2025-10-21",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "benefits"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "benefits-13",
+      "title": "Benefits 13 – Card grid with one-object visuals",
+      "description": "Three-column equal-height benefits grid where each card opens with a coded miniature product UI panel above a title and description. Accepts tagline, heading, description, and benefits props with whole-card linking; drops to two columns at md and one on phones. Use for UI-object cards; prefer benefits-6 for photos.",
+      "registryDependencies": [
+        "avatar",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/benefits/benefits-13/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/benefits/benefits-13/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-91861",
+        "addedAt": "2026-01-10",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "benefits"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "blog-listing-1",
+      "title": "Blog Listing 1 – Featured grid",
+      "description": "Three-column featured blog grid under a heading and See all link, with cards showing category, title, read time, author, and date. Accepts tagline, heading, description, and posts props; adapts to two columns at md and one on phones. Use for homepage blog previews; prefer blog-listing-2 for in-place Load more.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/section-heading",
+        "@shadcncraft/blog-listing-card-1"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/blog-listings/blog-listing-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/blog-listings/blog-listing-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-93013",
+        "addedAt": "2025-11-12",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "blog-listings"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "careers-1",
+      "title": "Careers 1 – Job list with metadata",
+      "description": "Single-column open-roles list under a heading displaying role titles, metadata chips, a view-all action, and an empty state with email alert signup. Accepts heading, description, jobs, and emptyHeading props; metadata chips wrap on mobile. Use for simple vertical job lists; prefer careers-3 for a two-column card grid.",
+      "registryDependencies": [
+        "button",
+        "empty",
+        "input",
+        "separator",
+        "@shadcncraft/job-listing",
+        "@shadcncraft/section-heading",
+        "@shadcncraft/chip"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/careers/careers-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/careers/careers-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "17859-93769",
+        "addedAt": "2025-10-09",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "careers"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "comparison-table-1",
+      "title": "Comparison Table 1 – Us versus a competitor",
+      "description": "Two-product comparison table (max-w-4xl) highlighting your column on a muted band with grouped rows, check/cross/text cells, and source links. Takes no props; column headers drop into stacked two-answer rows on mobile. Use for head-to-head rival comparisons; prefer comparison-table-4 to score three competitors.",
+      "registryDependencies": [
+        "table",
+        "@shadcncraft/placeholder-logo",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/comparison-tables/comparison-table-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/comparison-tables/comparison-table-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "176511-81739",
+        "addedAt": "2026-11-24",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "comparison-tables"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "contact-1",
+      "title": "Contact 1 – Centered form, single-column",
+      "description": "Centered uncarded contact form capped at max-w-md with topic select, first/last name row, email, phone, message, consent checkbox, and submit state. Accepts tagline, heading, description, and topicLabel props; fields span full width on mobile. Use for standard inquiry pages; prefer contact-2 for a carded container.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "textarea",
+        "checkbox",
+        "label",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/contact/contact-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/contact/contact-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "17859-93196",
+        "addedAt": "2025-10-16",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "contact"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "contact-11",
-      "title": "Contact 11",
+      "title": "Contact 11 – Centered form with supporting sidebar",
+      "description": "Centered single-column Field-based contact form (max-w-md) with name, email, message, consent checkbox, and full-width submit, with no sidebar. Accepts tagline, heading, description, and nameLabel props with status message state; stays full width on mobile. Use for minimal forms; prefer contact-1 with topic and phone.",
       "registryDependencies": [
         "button",
         "label",
         "input",
         "textarea",
         "checkbox",
-        "@shadcraft/section-heading",
-        "https://free.shadcraft.com/r/index.json"
+        "@shadcncraft/section-heading"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/contact/11/index.tsx",
+          "path": "blocks/pro-marketing/contact/contact-11/index.tsx",
           "type": "registry:component",
-          "target": "components/contact-11.tsx"
+          "target": "@components/shadcncraft/pro-marketing/contact/contact-11/index.tsx"
         }
       ],
       "meta": {
+        "previewWidth": "narrow",
+        "tier": "free",
+        "figmaNodeId": "17859-93196",
+        "addedAt": "2026-01-10",
         "bundle": "pro-marketing"
       },
       "categories": [
         "contact"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
-      "name": "cta-9",
-      "title": "CTA 9",
+      "name": "cta-1",
+      "title": "CTA 1 – Centered headline with stacked actions",
+      "description": "Minimal centered call to action pairing a heading, body copy, and two side-by-side buttons with no background panel or media. Accepts heading, description, button labels, and action callbacks; buttons stack full width on mobile. Use for quiet editorial breaks; prefer cta-3 for a high-contrast shader panel.",
       "registryDependencies": [
         "button",
-        "@shadcraft/section-heading",
-        "https://free.shadcraft.com/r/index.json"
+        "@shadcncraft/section-heading"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/cta/9/index.tsx",
+          "path": "blocks/pro-marketing/cta/cta-1/index.tsx",
           "type": "registry:component",
-          "target": "components/cta-9.tsx"
+          "target": "@components/shadcncraft/pro-marketing/cta/cta-1/index.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "17859-92345",
+        "addedAt": "2025-10-18",
         "bundle": "pro-marketing"
       },
       "categories": [
         "cta"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
-      "name": "faqs-4",
-      "title": "FAQs 4",
+      "name": "cta-4",
+      "title": "CTA 4 – Email capture panel",
+      "description": "Two-column email-capture CTA placing heading and body on the left beside a validated work-email input, submit button, and assurances on the right. Accepts heading, description, and email props with error, submitting, and sent states; stacks on mobile. Use for lead capture instead of button CTAs.",
       "registryDependencies": [
-        "accordion",
-        "separator",
-        "@shadcraft/section-heading",
-        "https://free.shadcraft.com/r/index.json"
+        "button",
+        "input",
+        "spinner",
+        "@shadcncraft/section-heading"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/faqs/4/index.tsx",
+          "path": "blocks/pro-marketing/cta/cta-4/index.tsx",
           "type": "registry:component",
-          "target": "components/faqs-4.tsx"
+          "target": "@components/shadcncraft/pro-marketing/cta/cta-4/index.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-92345",
+        "addedAt": "2025-10-18",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "cta"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "cta-5",
+      "title": "CTA 5 – Split content with feature list and media",
+      "description": "Two-column split CTA pairing a heading, body, feature checklist, and two buttons on the left with a square photo on the right. Accepts heading, description, and action props; stacks copy above image on mobile. Use for checklist-backed promos with photography; prefer cta-6 for a shader visual or cta-7 for product UI.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/cta/cta-5/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/cta/cta-5/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-92345",
+        "addedAt": "2025-10-18",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "cta"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "faqs-3",
+      "title": "FAQ 3 – Wide accordion with stacked mobile preview",
+      "description": "Full-width centered FAQ accordion under a section heading expanding one answer at a time. Accepts anchor, heading, and faqs props; keeps full width with tighter rows on mobile. Use for standard landing-page FAQs; prefer faqs-4 for a narrower max-w-2xl reading column with a support link.",
+      "registryDependencies": [
+        "accordion",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/faqs/faqs-3/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/faqs/faqs-3/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-93945",
+        "addedAt": "2025-12-06",
         "bundle": "pro-marketing"
       },
       "categories": [
         "faqs"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
-      "name": "footer-4",
-      "title": "Footer 4",
+      "name": "faqs-4",
+      "title": "FAQ 4 – Centered accordion with supporting panel",
+      "description": "Narrow centered FAQ column capped at max-w-2xl pairing a heading and single-open accordion with an optional bottom support link. Accepts tagline, heading, faqs, and contactText props; stays full width on mobile. Use for focused reading widths; prefer faqs-3 to span the full container.",
+      "registryDependencies": [
+        "accordion",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/faqs/faqs-4/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/faqs/faqs-4/index.tsx"
+        }
+      ],
+      "meta": {
+        "previewWidth": "narrow",
+        "tier": "free",
+        "figmaNodeId": "17859-93945",
+        "addedAt": "2026-01-10",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "faqs"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "footer-1",
+      "title": "Footer 1 – Multi-column sitemap footer",
+      "description": "Standard sitemap footer arranging four link columns above a divider and a bottom legal row with brand logo, social links, and copyright. Accepts brandName, logoSrc, homeHref, and sections props; columns drop to two at md then one. Use for standard marketing sitemaps; prefer footer-2 to add a newsletter band.",
       "dependencies": [
         "react-icons"
       ],
       "registryDependencies": [
+        "badge",
         "separator",
-        "@shadcraft/placeholder-logo",
-        "https://free.shadcraft.com/r/index.json"
+        "@shadcncraft/placeholder-logo"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/footers/4/index.tsx",
+          "path": "blocks/pro-marketing/footers/footer-1/index.tsx",
           "type": "registry:component",
-          "target": "components/footer-4.tsx"
+          "target": "@components/shadcncraft/pro-marketing/footers/footer-1/index.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
         "containerClassName": "min-h-svh content-end",
+        "figmaNodeId": "17859-94192",
+        "addedAt": "2025-10-11",
         "bundle": "pro-marketing"
       },
       "categories": [
         "footers"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
-      "name": "newsletter-signup-5",
-      "title": "Newsletter Signup 5",
+      "name": "footer-4",
+      "title": "Footer 4 – Brand-led sitemap footer",
+      "description": "Brand-led footer placing a logo and short brand statement in the first cell beside three link columns above a single copyright line. Accepts brandName, logoSrc, homeHref, and description props; brand spans full width above two-column links at md. Use when a short brand bio replaces the legal row.",
+      "dependencies": [
+        "react-icons"
+      ],
       "registryDependencies": [
-        "button",
-        "input",
-        "@shadcraft/section-heading",
-        "https://free.shadcraft.com/r/index.json"
+        "separator",
+        "@shadcncraft/placeholder-logo"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/newsletter-signup/5/index.tsx",
+          "path": "blocks/pro-marketing/footers/footer-4/index.tsx",
           "type": "registry:component",
-          "target": "components/newsletter-signup-5.tsx"
+          "target": "@components/shadcncraft/pro-marketing/footers/footer-4/index.tsx"
         }
       ],
       "meta": {
+        "containerClassName": "min-h-svh content-end",
+        "tier": "free",
+        "figmaNodeId": "17859-94192",
+        "addedAt": "2026-01-10",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "footers"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "hero-1",
+      "title": "Hero 1 – Centered headline with media hero",
+      "description": "Centered hero with sticky embedded Top Navigation 4, heading, copy, primary CTA, and a 5:3 media panel playing video inline over its poster. Accepts navigation (false to hide), tagline, heading, and description props; stays single-column on mobile. Use for video-led launches; prefer hero-9 for a still 16:9 image.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/page-heading",
+        "@shadcncraft/top-navigation-4"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/heroes/hero-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/heroes/hero-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17936-107791",
+        "previewProps": {
+          "videoSrc": "https://assets.shadcncraft.com/videos/shadcncraft-hero-full.mp4"
+        },
+        "addedAt": "2025-12-05",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "heroes"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "hero-3",
+      "title": "Hero 3 – Light background with centered content",
+      "description": "Full-bleed light-photo centered hero with embedded Top Navigation 3, heading, copy, primary CTA, and an avatar-stack social-proof line. Accepts navigation (false to hide), heading, description, and primaryLabel props; stays centered on mobile. Use for bright photo backdrops; prefer hero-2 for the dark inverted twin.",
+      "registryDependencies": [
+        "button",
+        "avatar",
+        "@shadcncraft/page-heading",
+        "@shadcncraft/top-navigation-3",
+        "@shadcncraft/avatar-stack"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/heroes/hero-3/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/heroes/hero-3/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "17936-107791",
+        "addedAt": "2025-12-05",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "heroes"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "hero-5",
+      "title": "Hero 5 – Split layout with waitlist capture",
+      "description": "Two-column split waitlist hero with embedded Top Navigation 2, tagline, heading, and inline email capture on the left beside a 5:4 image on the right. Accepts navigation (false to hide), tagline, heading, and description props; stacks form-first below md. Use for early-access capture; prefer hero-6 for a benefit list.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "@shadcncraft/page-heading",
+        "@shadcncraft/top-navigation-2"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/heroes/hero-5/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/heroes/hero-5/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17936-107791",
+        "addedAt": "2025-12-05",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "heroes"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "metrics-1",
+      "title": "Metrics 1 – Wide stats row with geographic backdrop",
+      "description": "World-map metrics section placing a wide 21:9 map image above four statistic columns with large values and short labels. Accepts anchor, imageSrc, imageAlt, and metrics props; columns wrap two across at md then one on phones. Use for global reach stats; prefer metrics-6 for a flat divider row.",
+      "registryDependencies": [
+        "@shadcncraft/metric"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/metrics/metrics-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/metrics/metrics-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-92526",
+        "addedAt": "2025-10-12",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "metrics"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "metrics-2",
+      "title": "Metrics 2 – Centered headline with inline stat columns",
+      "description": "Centered four-column metrics row under a heading separating each statistic, label, and optional link with vertical dividers. Accepts heading, description, metrics, and onMetricAction props; drops to two columns at md then one without dividers on mobile. Use for classic proof rows; prefer metrics-6 without links.",
+      "registryDependencies": [
+        "@shadcncraft/section-heading",
+        "@shadcncraft/metric"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/metrics/metrics-2/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/metrics/metrics-2/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-92526",
+        "addedAt": "2025-10-12",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "metrics"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "newsletter-signup-1",
+      "title": "Newsletter Signup 1 – Split layout with visual anchor",
+      "description": "Two-column split newsletter signup pairing heading, copy, and an inline email form on the left with a layered product visual on the right. Accepts heading, description, imageSrc, and imageAlt props with status state; stacks form-first on mobile. Use for visual signups; prefer newsletter-signup-2 for value bullets.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/newsletter-signup/newsletter-signup-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/newsletter-signup/newsletter-signup-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17936-107882",
+        "addedAt": "2025-10-31",
         "bundle": "pro-marketing"
       },
       "categories": [
         "newsletter-signup"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
-      "name": "team-6",
-      "title": "Team 6",
+      "name": "newsletter-signup-5",
+      "title": "Newsletter Signup 5 – Inline callout with contained form",
+      "description": "Bordered muted newsletter callout placing heading and copy on the left beside a baseline-aligned inline email form on the right from lg up. Accepts heading, description, and email props with status state; stacks inside the card on mobile. Use for mid-page embedded captures; prefer newsletter-signup-3 unboxed.",
       "registryDependencies": [
-        "@shadcraft/section-heading",
-        "@shadcraft/profile-card",
-        "https://free.shadcraft.com/r/index.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/pro-marketing/blocks/team/6/index.tsx",
-          "type": "registry:component",
-          "target": "components/team-6.tsx"
-        }
-      ],
-      "meta": {
-        "bundle": "pro-marketing"
-      },
-      "categories": [
-        "team"
-      ],
-      "type": "registry:block"
-    },
-    {
-      "name": "testimonials-11",
-      "title": "Testimonials 11",
-      "registryDependencies": [
-        "card",
-        "@shadcraft/section-heading",
-        "@shadcraft/profile-card",
-        "https://free.shadcraft.com/r/index.json"
-      ],
-      "files": [
-        {
-          "path": "src/registry/pro-marketing/blocks/testimonials/11/index.tsx",
-          "type": "registry:component",
-          "target": "components/testimonials-11.tsx"
-        }
-      ],
-      "meta": {
-        "bundle": "pro-marketing"
-      },
-      "categories": [
-        "testimonials"
-      ],
-      "type": "registry:block"
-    },
-    {
-      "name": "pricing-8",
-      "title": "Pricing 8",
-      "registryDependencies": [
-        "card",
         "button",
-        "tooltip",
-        "@shadcraft/section-heading",
-        "https://free.shadcraft.com/r/index.json"
+        "input",
+        "@shadcncraft/section-heading"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/pricing/8/index.tsx",
+          "path": "blocks/pro-marketing/newsletter-signup/newsletter-signup-5/index.tsx",
           "type": "registry:component",
-          "target": "components/pricing-8.tsx"
+          "target": "@components/shadcncraft/pro-marketing/newsletter-signup/newsletter-signup-5/index.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17936-107882",
+        "addedAt": "2026-01-10",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "newsletter-signup"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "pricing-1",
+      "title": "Pricing 1 – Three-tier card pricing grid",
+      "description": "Three-tier pricing section with centered heading above three equal-weight plan cards in a scrollable track that becomes a prev/next carousel below lg. Accepts tagline, heading, description, and cardsProps with no billing toggle. Use for straightforward three-tier pricing; prefer pricing-4 for a billing switch and highlighted tier.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/section-heading",
+        "@shadcncraft/pricing-card-1",
+        "@shadcncraft/use-carousel"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/pricing/pricing-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/pricing/pricing-1/index.tsx"
+        },
+        {
+          "path": "blocks/pro-marketing/pricing/pricing-1/components/pricing-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/pricing/pricing-1/components/pricing-cards.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-92210",
+        "addedAt": "2025-10-24",
         "bundle": "pro-marketing"
       },
       "categories": [
         "pricing"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
-      "name": "top-navigation-5",
-      "title": "Top Navigation 5",
+      "name": "pricing-2",
+      "title": "Pricing 2 – Focused two-plan comparison",
+      "description": "Two-tier pricing section with centered heading above two badged plan cards that convert into a prev/next carousel below md. Accepts tagline, heading, description, and cardsProps with no billing toggle. Use for simple two-option pricing; prefer pricing-5 when adding a monthly/yearly switch.",
       "registryDependencies": [
         "button",
-        "@shadcraft/placeholder-logo",
-        "@shadcraft/use-click-outside",
-        "@shadcraft/use-mobile",
-        "https://free.shadcraft.com/r/index.json"
+        "@shadcncraft/section-heading",
+        "@shadcncraft/pricing-card-1",
+        "@shadcncraft/use-carousel"
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/blocks/top-navigation/5/index.tsx",
+          "path": "blocks/pro-marketing/pricing/pricing-2/index.tsx",
           "type": "registry:component",
-          "target": "components/top-navigation-5.tsx"
+          "target": "@components/shadcncraft/pro-marketing/pricing/pricing-2/index.tsx"
+        },
+        {
+          "path": "blocks/pro-marketing/pricing/pricing-2/components/pricing-cards.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/pricing/pricing-2/components/pricing-cards.tsx"
         }
       ],
       "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-92210",
+        "addedAt": "2025-10-24",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "pricing"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "pricing-3",
+      "title": "Pricing 3 – Single plan spotlight",
+      "description": "Single-plan pricing section centering one wide card with badge, price, CTA, multi-column feature list, and tax note without a billing toggle. Accepts tagline, heading, description, and plan props; stays full width on mobile. Use for one-price products; prefer pricing-6 for a monthly/yearly toggle.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/section-heading",
+        "@shadcncraft/pricing-card-1"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/pricing/pricing-3/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/pricing/pricing-3/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "17859-92210",
+        "addedAt": "2025-10-23",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "pricing"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "social-proof-1",
+      "title": "Social Proof 1 – Inline logo strip",
+      "description": "Static centered customer logo strip displaying an optional caption above a single wrapped row of brand marks. Accepts anchor, logos, and caption props; wraps cleanly into two or three rows on mobile. Use for quiet static trust strips; prefer social-proof-2 for a scrolling marquee.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/social-proof/social-proof-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/social-proof/social-proof-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17936-107974",
+        "addedAt": "2025-10-17",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "social-proof"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "social-proof-2",
+      "title": "Social Proof 2 – Auto-scrolling logo marquee",
+      "description": "Continuous horizontal logo marquee pairing a caption above a single looping row of customer marks. Accepts anchor, logos, and caption props; runs smoothly across all widths with fewer logos visible on phones. Use for motion-led logo strips; prefer social-proof-7 for two opposing rows with a pause control.",
+      "files": [
+        {
+          "path": "blocks/pro-marketing/social-proof/social-proof-2/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/social-proof/social-proof-2/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17936-107974",
+        "addedAt": "2025-10-17",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "social-proof"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "team-1",
+      "title": "Team 1 – Centered team roster grid",
+      "description": "Centered team grid placing a heading and intro above evenly spaced member profile cards across four columns at lg, three at md, and two on phones. Accepts tagline, heading, description, and members props. Use for standard team rosters; prefer team-2 to pair a split intro and CTA beside the grid.",
+      "registryDependencies": [
+        "@shadcncraft/section-heading",
+        "@shadcncraft/profile-card"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/team/team-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/team/team-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17859-93589",
+        "addedAt": "2025-10-21",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "team"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "testimonials-1",
+      "title": "Testimonial 1 – Single feature quote",
+      "description": "Minimal large-quote testimonial framing one long quote between oversized quotation marks above a profile card and date without ratings or portraits. Accepts quote, name, title, date, and imageSrc props; stays single-column on mobile. Use for quiet editorial quotes; prefer testimonials-2 to add star ratings.",
+      "registryDependencies": [
+        "@shadcncraft/profile-card"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/testimonials/testimonials-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/testimonials/testimonials-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "17936-108064",
+        "addedAt": "2025-12-12",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "testimonials"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "testimonials-2",
+      "title": "Testimonial 2 – Centered quote with attribution focus",
+      "description": "Centered single-quote testimonial framing oversized quotation marks above a vertically stacked profile card and star rating. Accepts quote, name, title, company, and imageSrc props; stays centered in one column on mobile. Use for compact rated quotes; prefer testimonials-3 for a split layout with a featured card.",
+      "registryDependencies": [
+        "@shadcncraft/profile-card",
+        "@shadcncraft/star-rating"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/testimonials/testimonials-2/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/testimonials/testimonials-2/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "17936-108064",
+        "addedAt": "2025-12-12",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "testimonials"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "testimonials-11",
+      "title": "Testimonial 11 – Editorial quote grid",
+      "description": "Editorial three-column quote grid pairing a tagline, heading, and intro description above uniform quote cards. Accepts tagline, heading, description, and testimonials props; drops to two columns at md and one on phones. Use for standard landing-page review grids; prefer testimonials-10 without header intro copy.",
+      "registryDependencies": [
+        "@shadcncraft/section-heading",
+        "@shadcncraft/profile-card"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/testimonials/testimonials-11/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/testimonials/testimonials-11/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "17936-108064",
+        "addedAt": "2026-01-10",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "testimonials"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "top-navigation-2",
+      "title": "Top Navigation 2 – Centered primary navigation",
+      "description": "Three-part marketing navbar balancing brand on the left, centered horizontal links with dropdowns in the middle, and two action buttons on the right. Accepts brandName, logoSrc, homeHref, and currentHref; collapses into a full-height vertical mobile menu. Use for balanced SaaS headers; prefer -3 for a compact bar.",
+      "registryDependencies": [
+        "button",
+        "navigation-menu",
+        "@shadcncraft/mobile-navigation-menu",
+        "@shadcncraft/placeholder-logo",
+        "@shadcncraft/use-click-outside",
+        "@shadcncraft/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/top-navigation/top-navigation-2/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/top-navigation/top-navigation-2/index.tsx"
+        },
+        {
+          "path": "blocks/pro-marketing/top-navigation/top-navigation-2/components/menu-toggle-icon.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/top-navigation/top-navigation-2/components/menu-toggle-icon.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "addedAt": "2025-11-06",
+        "figmaNodeId": "14088-52274",
         "bundle": "pro-marketing"
       },
       "categories": [
         "top-navigation"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "top-navigation-3",
+      "title": "Top Navigation 3 – Compact bar with progressive disclosure",
+      "description": "Compact bordered navbar capped at max-w-3xl combining brand, menu trigger, single link row with icon dropdowns, and one primary action. Accepts brandName, logoSrc, homeHref, and currentHref; expands into a stacked panel inside the rounded bar on mobile. Use for compact headers; prefer top-navigation-9 for translucent glass.",
+      "registryDependencies": [
+        "button",
+        "navigation-menu",
+        "@shadcncraft/mobile-navigation-menu",
+        "@shadcncraft/placeholder-logo",
+        "@shadcncraft/use-click-outside",
+        "@shadcncraft/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/top-navigation/top-navigation-3/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/top-navigation/top-navigation-3/index.tsx"
+        },
+        {
+          "path": "blocks/pro-marketing/top-navigation/top-navigation-3/components/menu-toggle-icon.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/top-navigation/top-navigation-3/components/menu-toggle-icon.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "addedAt": "2025-11-06",
+        "figmaNodeId": "14088-52274",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "top-navigation"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "top-navigation-4",
+      "title": "Top Navigation 4 – Centered pill navigation with dropdown menu",
+      "description": "Pill-grouped marketing navbar placing brand on the left, primary links and dropdowns inside a centered pill, and two actions on the right. Accepts className, brandName, logoSrc, and homeHref; collapses to a full-height mobile drawer. Use for standalone or hero-embedded pill headers; prefer -2 without a pill.",
+      "registryDependencies": [
+        "button",
+        "navigation-menu",
+        "@shadcncraft/mobile-navigation-menu",
+        "@shadcncraft/placeholder-logo",
+        "@shadcncraft/use-click-outside",
+        "@shadcncraft/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/top-navigation/top-navigation-4/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/top-navigation/top-navigation-4/index.tsx"
+        },
+        {
+          "path": "blocks/pro-marketing/top-navigation/top-navigation-4/components/menu-toggle-icon.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/top-navigation/top-navigation-4/components/menu-toggle-icon.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "addedAt": "2025-11-06",
+        "figmaNodeId": "14088-52274",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "top-navigation"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "top-navigation-5",
+      "title": "Top Navigation 5 – Minimal center-aligned links with inline auth",
+      "description": "Minimal marketing navbar pairing left brand mark, a centered single-level link row with no dropdowns, and one lightweight right action. Accepts brandName, logoSrc, homeHref, and currentHref; collapses to a slide-out mobile menu. Use for simple sites without submenus; prefer top-navigation-3 for icon dropdowns.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/placeholder-logo",
+        "@shadcncraft/use-click-outside",
+        "@shadcncraft/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/top-navigation/top-navigation-5/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/top-navigation/top-navigation-5/index.tsx"
+        },
+        {
+          "path": "blocks/pro-marketing/top-navigation/top-navigation-5/components/menu-toggle-icon.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/top-navigation/top-navigation-5/components/menu-toggle-icon.tsx"
+        }
+      ],
+      "meta": {
+        "addedAt": "2026-01-10",
+        "tier": "free",
+        "figmaNodeId": "14088-52274",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "top-navigation"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "404-1",
+      "title": "404 1 – Minimalist error page with navigation recovery actions",
+      "description": "Centered 404 error page displaying the status code, heading, short explanation, and primary and secondary action buttons. Accepts heading, description, button labels, and action callbacks; stays centered full-height from sm with wrapping buttons. Use for minimal error pages; prefer 404-2 for an image split or 404-3 for support cards.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/page-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/404/404-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/404/404-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "89208-12904",
+        "addedAt": "2026-03-27",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "404"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "upgrade-modal-1",
+      "title": "Upgrade Modal 1 – Sidebar plan selector",
+      "description": "Two-pane upgrade dialog placing a sidebar plan list on the left beside a pricing comparison table, billing switch, and pinned upgrade button. Accepts open, onOpenChange, defaultOpen, and trigger props; mobile swaps plan menu in place full-screen. Use for sidebar plan switching; prefer upgrade-modal-2 for tabs.",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "@shadcncraft/pricing-table-1",
+        "@shadcncraft/upgrade-modal-billing-1"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-marketing/modals/upgrade-modal-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/modals/upgrade-modal-1/index.tsx"
+        },
+        {
+          "path": "blocks/pro-marketing/modals/upgrade-modal-1/components/plan-navigation.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-marketing/modals/upgrade-modal-1/components/plan-navigation.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "figmaNodeId": "274494-566417",
+        "previewProps": {
+          "open": true,
+          "trigger": null
+        },
+        "containerClassName": "flex min-h-64 items-center justify-center p-(--sc-space-8)",
+        "addedAt": "2026-11-03",
+        "bundle": "pro-marketing"
+      },
+      "categories": [
+        "modals"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "activity-feed-1",
+      "title": "Activity Feed 1 – Filterable timeline with inline context",
+      "description": "Single-column vertical activity timeline under a heading, full-width search input, and activity-type filter buttons. Accepts heading, items, searchPlaceholder, and empty copy props with empty state; search and filters stay stacked on mobile. Use for read-only event feeds; prefer audit-log-1 for exportable change diffs.",
+      "registryDependencies": [
+        "@shadcncraft/activity-feed-item-1"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/activity-feed/activity-feed-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/activity-feed/activity-feed-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "50338-23362",
+        "addedAt": "2026-01-08",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "activity-feed"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "app-shell-1",
+      "title": "App Shell 1 – Sidebar",
+      "description": "Standard sidebar app shell pairing a collapsible flush left sidebar with a top header bar and a scrollable main content slot. Accepts children, sidebar, and header props and expects a sized parent (such as h-svh); sidebar collapses to a mobile sheet. Use for default SaaS workspaces; prefer app-shell-2 for floating or -3 for inset.",
+      "registryDependencies": [
+        "direction",
+        "avatar",
+        "collapsible",
+        "dropdown-menu",
+        "sidebar",
+        "@shadcncraft/app-shell-header-1"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/app-shells/app-shell-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/app-shells/app-shell-1/index.tsx"
+        },
+        {
+          "path": "blocks/pro-application/app-shells/app-shell-1/components/app-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/app-shells/app-shell-1/components/app-sidebar.tsx"
+        },
+        {
+          "path": "blocks/pro-application/app-shells/app-shell-1/components/nav-main.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/app-shells/app-shell-1/components/nav-main.tsx"
+        },
+        {
+          "path": "blocks/pro-application/app-shells/app-shell-1/components/nav-projects.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/app-shells/app-shell-1/components/nav-projects.tsx"
+        },
+        {
+          "path": "blocks/pro-application/app-shells/app-shell-1/components/nav-user.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/app-shells/app-shell-1/components/nav-user.tsx"
+        },
+        {
+          "path": "blocks/pro-application/app-shells/app-shell-1/components/team-switcher.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/app-shells/app-shell-1/components/team-switcher.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "194593-42751",
+        "containerClassName": "h-svh",
+        "addedAt": "2026-08-17",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "app-shells"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "app-shell-header-1",
+      "title": "App Shell Header 1",
+      "description": "Single-row app shell header with sidebar trigger, page dropdown, Today/Last 7 days presets, live date label, Filters menu, Settings, and search icon. Accepts pages, pathname, filters, settingsLabel, and onSearch; drops range and Settings below 3xl container. Use for analytics headers; prefer app-shell-header-3 for filter chips.",
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "separator",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/app-shell-headers/app-shell-header-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/app-shell-headers/app-shell-header-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "166365-23354",
+        "previewSidebarProvider": true,
+        "addedAt": "2026-09-06",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "app-shell-headers"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "app-shell-header-2",
+      "title": "App Shell Header 2",
+      "description": "Breadcrumb-led app shell header combining a sidebar trigger, section/current-page breadcrumb trail, filter menu, and search shortcut. Accepts section, sectionHref, and currentPage props; hides section crumb on narrow containers. Use when hierarchy breadcrumbs matter; prefer app-shell-header-1 for a page dropdown.",
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "dropdown-menu",
+        "input-group",
+        "kbd",
+        "separator",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/app-shell-headers/app-shell-header-2/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/app-shell-headers/app-shell-header-2/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "194582-24526",
+        "previewSidebarProvider": true,
+        "addedAt": "2026-09-06",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "app-shell-headers"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "header-1",
+      "title": "Header 1 – Page header with actions and search",
+      "description": "App page header with a breadcrumb trail above a title row containing heading, search field, and up to three action buttons over a divider rule. Accepts breadcrumbs, currentPage, and home link props; breadcrumbs swap to a back button and controls stack on mobile. Use as the default app header; prefer header-3 for tabs or header-6 without breadcrumbs.",
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "input",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/headers/header-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/headers/header-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "46226-41255",
+        "addedAt": "2025-10-25",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "headers"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "header-3",
+      "title": "Header 3 – Page header with tabs",
+      "description": "Tabbed page header combining breadcrumbs, a title row with search input, and a horizontal tab strip above a divider rule without action buttons. Accepts breadcrumbs, currentPage, and home link props; breadcrumbs become a back button and search hides on mobile. Use for tabbed views; prefer header-4 when you also need a cover image and actions.",
+      "registryDependencies": [
+        "breadcrumb",
+        "button",
+        "input",
+        "separator",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/headers/header-3/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/headers/header-3/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "46226-41255",
+        "addedAt": "2025-10-28",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "headers"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "modal-1",
+      "title": "Modal 1 – Centered dialog modal",
+      "description": "Centered confirmation dialog with an icon-and-title header, fixed-height body slot, and an evenly split two-button footer. Accepts open, onOpenChange, triggerLabel, title, and description props; spans viewport gutter with side-by-side buttons on mobile. Use for neutral confirmations; prefer modal-2 for destructive actions or modal-3 for sign-in.",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "@shadcncraft/semantic-tokens"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/modals/modal-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/modals/modal-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "previewProps": {
+          "open": true,
+          "triggerLabel": ""
+        },
+        "containerClassName": "px-5 py-12 lg:px-8 lg:py-20 bg-muted preview-wrapper",
+        "figmaNodeId": "50120-16691",
+        "addedAt": "2025-12-30",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "modals"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "modal-3",
+      "title": "Modal 3 – Authentication modal",
+      "description": "Centered sign-in dialog built on a card header with email and password inputs, a forgot-password link, and stacked primary and OAuth provider buttons. Requires no props; narrows cleanly to viewport width in a single column on mobile. Use for modal authentication gates; prefer modal-1 or modal-2 for static confirmations.",
+      "dependencies": [
+        "react-icons"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "dialog",
+        "field",
+        "input",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/modals/modal-3/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/modals/modal-3/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "previewProps": {
+          "open": true,
+          "triggerLabel": ""
+        },
+        "containerClassName": "px-5 py-12 lg:px-8 lg:py-20 bg-muted preview-wrapper",
+        "figmaNodeId": "50120-16691",
+        "addedAt": "2025-12-30",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "modals"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "section-footer-1",
+      "title": "Section Footer 1 – Minimal action-focused footer bar",
+      "description": "Section footer bar above a divider rule pairing a segmented tab group on the left with up to three right-aligned action buttons. Accepts tabs, selectedTab, onTabChange, and primaryLabel props; tabs and buttons stack full width on mobile. Use for view-switching footers; prefer section-footer-2 for a simple back link.",
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/section-footers/section-footer-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/section-footers/section-footer-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "containerClassName": "min-h-svh content-end",
+        "figmaNodeId": "50291-7185",
+        "addedAt": "2025-12-31",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "section-footers"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "progress-1",
+      "title": "Progress 1 – Horizontal step overview",
+      "description": "Horizontal numbered stepper row spreading step markers evenly along a continuous connector line, each with a title and supporting copy. Accepts steps prop; keeps horizontal order with tighter spacing on mobile. Use for simple sequence orientation; prefer progress-3 when steps need live check and spinner states.",
+      "files": [
+        {
+          "path": "blocks/pro-application/progress/progress-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/progress/progress-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "containerClassName": "px-4 lg:px-8 min-h-svh content-center",
+        "figmaNodeId": "50386-40994",
+        "addedAt": "2026-02-10",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "progress"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "file-upload-1",
+      "title": "File Upload 1 – Drag-and-drop upload with inline progress",
+      "description": "Drag-and-drop file upload zone above a mixed list of upload cards showing filename, file size, progress bar, and cancel/remove actions. Accepts title, accept, multiple, and label props; drop zone and cards stack full width on mobile. Use for standard uploads with metadata; prefer file-upload-2 for compact rows or -3 for split groups.",
+      "registryDependencies": [
+        "@shadcncraft/file-upload-area-1",
+        "@shadcncraft/file-upload-card-1"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/file-uploads/file-upload-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/file-uploads/file-upload-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "containerClassName": "mx-auto min-h-svh w-[400px] max-w-full px-4 py-6",
+        "figmaNodeId": "50226-16524",
+        "addedAt": "2026-02-17",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "file-uploads"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "multistep-1",
+      "title": "Multistep 1 – Split onboarding layout",
+      "description": "Full-height two-column sign-up flow pairing a centered branded form card on the left with a vertical numbered step list on the right. Requires no props; step list moves above the full-width form on mobile. Use for straightforward split sign-ups; prefer multistep-3 with full-height imagery or multistep-4 for priced quotes.",
+      "registryDependencies": [
+        "button",
+        "card",
+        "field",
+        "input",
+        "@shadcncraft/progress-item-1"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/multistep/multistep-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/multistep/multistep-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "50477-77785",
+        "addedAt": "2026-02-20",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "multistep"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "table-1",
+      "title": "Table 1 – Customer data table",
+      "description": "Full-featured data table with search, density, column-visibility, and export menus above checkbox rows, sortable headers, drag grips, and pagination. Includes floating bulk-action bar, row reordering, and empty state; toolbar stacks and table scrolls sideways on mobile. Use as a default full table; prefer table-17 or -19 for empty/loading states.",
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@dnd-kit/core@^6.3.1",
+        "@dnd-kit/modifiers@^9.0.0",
+        "@dnd-kit/sortable@^10.0.0",
+        "@dnd-kit/utilities@^3.2.2",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "empty",
+        "input-group",
+        "table",
+        "@shadcncraft/badge",
+        "@shadcncraft/data-table-pagination"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/tables/table-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/tables/table-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "176511-51833",
+        "addedAt": "2026-07-21",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "tables"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "table-2",
+      "title": "Table 2 – Invoice list",
+      "description": "Invoice table with optional heading, search, status/column filters, and rows showing icon, number, client, dates, amount, and status badge. Accepts heading, invoices, currency, flush, and rowActions props with drag grips, pagination, and empty state; scrolls sideways on mobile. Use for billing lists; prefer table-3 for payments.",
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@dnd-kit/core@^6.3.1",
+        "@dnd-kit/modifiers@^9.0.0",
+        "@dnd-kit/sortable@^10.0.0",
+        "@dnd-kit/utilities@^3.2.2",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "empty",
+        "input-group",
+        "item",
+        "pagination",
+        "table",
+        "@shadcncraft/badge"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/tables/table-2/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/tables/table-2/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "176511-53319",
+        "addedAt": "2026-07-21",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "tables"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "table-4",
+      "title": "Table 4 – Team members",
+      "description": "Team directory table with search, role/column filters, and paginated rows displaying avatar, name, email, role, presence status, and joined date. Accepts members, onRowAction, and onInvite props with empty state; invite action moves beside search and table scrolls sideways on mobile. Use for filterable rosters; prefer table-14 for simpler lists.",
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@dnd-kit/core@^6.3.1",
+        "@dnd-kit/modifiers@^9.0.0",
+        "@dnd-kit/sortable@^10.0.0",
+        "@dnd-kit/utilities@^3.2.2",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "empty",
+        "input-group",
+        "item",
+        "table",
+        "@shadcncraft/badge",
+        "@shadcncraft/data-table-pagination"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-application/tables/table-4/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-application/tables/table-4/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "176511-54578",
+        "addedAt": "2026-07-21",
+        "bundle": "pro-application"
+      },
+      "categories": [
+        "tables"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "checkout-1",
+      "title": "Checkout 1 – Checkout page with shipping, payment and order summary",
+      "description": "Two-column checkout pairing shipping and payment forms on the left with a bare order summary and submit column on the right. Supports quantity/remove callbacks, shipping and payment radios, and locked/disabled states; stacks form-first below md. Use for direct checkouts without promo codes; prefer checkout-2 for carded regions.",
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "label",
+        "radio-group",
+        "select",
+        "separator",
+        "@shadcncraft/cart-item-1",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-ecommerce/checkout/checkout-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/checkout/checkout-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "85494-12269",
+        "addedAt": "2026-02-27",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "checkout"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "shopping-cart-1",
+      "title": "Shopping Cart 1 – Overlay with itemized list and checkout",
+      "description": "Right-side shopping cart drawer with a scrollable itemized list, quantity steppers, remove controls, and a pinned subtotal and checkout footer. Controlled via open/onOpenChange with item and checkout callbacks; full-width on phones and max-w-xl at sm. Use for slide-over carts; prefer mini-cart-1 for a free-shipping meter.",
+      "registryDependencies": [
+        "drawer",
+        "button",
+        "separator",
+        "@shadcncraft/cart-item-1",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-ecommerce/shopping-cart/shopping-cart-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/shopping-cart/shopping-cart-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "previewWidth": "narrow",
+        "previewProps": {
+          "open": true,
+          "triggerLabel": ""
+        },
+        "figmaNodeId": "83714-7505",
+        "addedAt": "2026-03-06",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "shopping-cart"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "shopping-cart-2",
+      "title": "Shopping Cart 2 – Shopping cart page with order summary and promo section",
+      "description": "Three-column cart page on a muted surface with a two-column items card beside a right column holding the promo field and order summary. Supports item steppers, promo apply, and checkout callbacks with empty/filled states; stacks items-first below lg. Use for full cart pages; prefer shopping-cart-4 to split discount and summary cards.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "separator",
+        "@shadcncraft/cart-item-1",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-ecommerce/shopping-cart/shopping-cart-2/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/shopping-cart/shopping-cart-2/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "83751-8032",
+        "addedAt": "2026-03-06",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "shopping-cart"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "product-details-1",
+      "title": "Product Details 1 – Product overview with configuration",
+      "description": "Two-column product detail section with a single 7:8 image on the left and purchase configuration controls on the right. Includes title, rating, price, size tiles, color swatches, quantity stepper, and onAddToCart; stacks image-first below md. Use for single-image items; prefer product-details-2 for breadcrumbs and accordions.",
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "separator",
+        "@shadcncraft/section-heading",
+        "@shadcncraft/star-rating"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-ecommerce/product-details/product-details-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/product-details/product-details-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "82604-12948",
+        "addedAt": "2026-03-10",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "product-details"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "product-category-1",
+      "title": "Product Category 1 – Category navigation grid with immersive hero imagery",
+      "description": "Three-column category grid of fixed-height image cards with dark gradient overlays and bottom-left titles and descriptions. Accepts heading, categories, and onCategorySelect props for link or callback navigation; collapses to one column below md. Use for visual overlay tiles; prefer product-category-2 for labels below images.",
+      "registryDependencies": [
+        "@shadcncraft/product-category-card-1",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-ecommerce/product-category/product-category-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/product-category/product-category-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "82475-7006",
+        "addedAt": "2026-03-24",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "product-category"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "product-list-1",
+      "title": "Product List 1 – Product grid with header & action cards",
+      "description": "Four-column product grid with a left-aligned heading and cards showing image, badge, title, rating, description, price, and add-to-cart button. Accepts products, onProductSelect, and onAddToCart props; scales from one to four columns across breakpoints. Use for dense storefront shelves; prefer product-list-2 for centered three-up cards.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "@shadcncraft/product-card-1",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-ecommerce/product-list/product-list-1/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/product-list/product-list-1/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "81858-19357",
+        "addedAt": "2026-03-26",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "product-list"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "product-list-2",
+      "title": "Product List 2 – Centered header with product grid",
+      "description": "Three-column centered product grid with a centered heading and cards showing image, title, description, price, and add-to-cart button. Omits badges and ratings and accepts products, onProductSelect, and onAddToCart props; adapts from one to three columns. Use for minimal editorial shelves; prefer product-list-1 for badges and ratings.",
+      "registryDependencies": [
+        "button",
+        "@shadcncraft/product-card-1",
+        "@shadcncraft/section-heading"
+      ],
+      "files": [
+        {
+          "path": "blocks/pro-ecommerce/product-list/product-list-2/index.tsx",
+          "type": "registry:component",
+          "target": "@components/shadcncraft/pro-ecommerce/product-list/product-list-2/index.tsx"
+        }
+      ],
+      "meta": {
+        "tier": "free",
+        "figmaNodeId": "81858-28693",
+        "addedAt": "2026-03-26",
+        "bundle": "pro-ecommerce"
+      },
+      "categories": [
+        "product-list"
+      ],
+      "type": "registry:block",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "semantic-tokens",
+      "files": [],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-info-foreground": "var(--info-foreground)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-border-subtle": "var(--border-subtle)"
+        },
+        "light": {
+          "info": "hsl(201, 98%, 32%)",
+          "info-foreground": "hsl(204, 100%, 97%)",
+          "success": "hsl(155, 90%, 24%)",
+          "success-foreground": "hsl(145, 81%, 96%)",
+          "warning": "hsl(22, 92%, 37%)",
+          "warning-foreground": "hsl(45, 100%, 96%)",
+          "border-subtle": "hsl(0, 0%, 0%, 0.05)"
+        },
+        "dark": {
+          "info": "hsl(199, 97%, 74%)",
+          "info-foreground": "hsl(201, 83%, 14%)",
+          "success": "hsl(148, 63%, 67%)",
+          "success-foreground": "hsl(156, 79%, 11%)",
+          "warning": "hsl(42, 99%, 65%)",
+          "warning-foreground": "hsl(17, 79%, 17%)",
+          "border-subtle": "hsl(0, 0%, 100%, 0.1)"
+        }
+      },
+      "type": "registry:theme",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "design-system",
+      "registryDependencies": [
+        "@shadcncraft/style",
+        "@shadcncraft/semantic-tokens"
+      ],
+      "files": [],
+      "cssVars": {},
+      "type": "registry:style",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "use-carousel",
@@ -467,42 +2663,61 @@
       ],
       "files": [
         {
-          "path": "src/registry/pro-marketing/hooks/use-carousel.ts",
+          "path": "src/registry/bases/radix/hooks/use-carousel.ts",
           "type": "registry:hook"
         }
       ],
       "meta": {
-        "bundle": "pro-marketing"
+        "tier": "free"
       },
-      "type": "registry:hook"
+      "type": "registry:hook",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "use-click-outside",
       "dependencies": [],
       "files": [
         {
-          "path": "src/registry/pro-marketing/hooks/use-click-outside.ts",
+          "path": "src/registry/bases/radix/hooks/use-click-outside.ts",
           "type": "registry:hook"
         }
       ],
       "meta": {
-        "bundle": "pro-marketing"
+        "tier": "free"
       },
-      "type": "registry:hook"
+      "type": "registry:hook",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     },
     {
       "name": "use-mobile",
       "dependencies": [],
       "files": [
         {
-          "path": "src/registry/pro-marketing/hooks/use-mobile.ts",
+          "path": "src/registry/bases/radix/hooks/use-shadcncraft-mobile.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-shadcncraft-mobile.ts"
+        }
+      ],
+      "meta": {
+        "tier": "free"
+      },
+      "type": "registry:hook",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
+    },
+    {
+      "name": "use-file-upload",
+      "description": "Upload state and handlers for a drop zone or file input: files with previews, drag state, and errors validated against the accepted types, maximum size and file count, returned alongside actions to add, remove and clear.",
+      "files": [
+        {
+          "path": "src/registry/bases/radix/hooks/use-file-upload.ts",
           "type": "registry:hook"
         }
       ],
       "meta": {
-        "bundle": "pro-marketing"
+        "tier": "free"
       },
-      "type": "registry:hook"
+      "type": "registry:hook",
+      "docs": "Tip: browse, preview and install every shadcncraft block from your editor with the shadcncraft extension for VS Code and Cursor: https://shadcncraft.com/ide-extension"
     }
   ]
 }
